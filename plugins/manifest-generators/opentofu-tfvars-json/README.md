@@ -1,6 +1,6 @@
 # OpenTofu reference manifest generator
 
-This Apache-2.0 Go module renders `ENKV/OPENTOFU-TFVARS-MANIFEST/v2` as a
+This Apache-2.0 Go module renders `ENKV/OPENTOFU-TFVARS-MANIFEST/v4` as a
 reference-only `.tfvars.json` document. It requires Go 1.27.0 and uses the
 public manifest SDK.
 
@@ -69,3 +69,8 @@ the complete detached public-source author route for a different format.
 From the module in that detached workspace, with dependencies available, run
 `GOWORK=/ABSOLUTE/PUBLIC/go.work GOTOOLCHAIN=local go test ./...`. See the
 [distribution setup](../../../distribution/README.md) for stable module names.
+
+Each destination includes a nested `consumer_parameters` object. Absence emits
+`{}`. The output plugin owns its members. Rendering preserves exact numeric
+spellings and keeps all members within that object, including a member named
+`locator`. These selected parameters do not prove a successful remote write.

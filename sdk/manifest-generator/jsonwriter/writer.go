@@ -274,3 +274,28 @@ func (w *Writer) Destinations(count int) bool {
 	w.destinations += count
 	return true
 }
+
+// ConsumerParameters emits the validated public object without a numeric or
+// string round trip. Absence emits {}. The copy stays within a bounded window.
+func (w *Writer) ConsumerParameters(d manifest.DestinationView) {
+	n := d.ConsumerParametersLength()
+	if n == 0 {
+		w.Literal("{}")
+		return
+	}
+	if n > manifest.MaxConsumerParametersBytes {
+		w.Refuse(manifest.LimitExceeded)
+		return
+	}
+	var body [manifest.MaxConsumerParametersBytes]byte
+	copied, failure := d.CopyConsumerParameters(0, body[:n])
+	if failure != "" || copied != n {
+		w.Refuse(manifest.InvalidInput)
+		return
+	}
+	if failure := manifest.ValidateConsumerParameters(body[:n]); failure != "" {
+		w.Refuse(failure)
+		return
+	}
+	w.Literal(string(body[:n]))
+}

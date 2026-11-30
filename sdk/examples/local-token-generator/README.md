@@ -31,10 +31,10 @@ use (
 )
 
 replace (
-    enkv.sh/sdk/artifact v0.1.1 => ./sdk/artifact
-    enkv.sh/sdk/protocols/generator v0.1.1 => ./sdk/protocols/generator
-    enkv.sh/sdk/generator v0.1.1 => ./sdk/generator
-    enkv.sh/sdk/examples/testservice v0.1.0 => ./sdk/examples/testservice
+    enkv.sh/sdk/artifact v0.1.3 => ./sdk/artifact
+    enkv.sh/sdk/protocols/generator v0.1.3 => ./sdk/protocols/generator
+    enkv.sh/sdk/generator v0.1.3 => ./sdk/generator
+    enkv.sh/sdk/examples/testservice v0.1.3 => ./sdk/examples/testservice
 )
 ```
 

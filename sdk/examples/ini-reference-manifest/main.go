@@ -1,4 +1,4 @@
-// Command ini-reference-manifest serves the example/ini-reference/v1 format.
+// Command ini-reference-manifest serves the example/ini-reference/v3 format.
 // It embeds plugin.json, binds its settings and renderer callbacks, and runs one
 // native manifest operation. Build and capture it with enkv-plugin-build; direct
 // shell execution does not supply the required native pipes and environment.

@@ -122,7 +122,9 @@ func TestViewMutationCannotChangeAuthorExpectation(t *testing.T) {
 					t.Fatal(f)
 				}
 				dm.BindingIncarnationID[0] ^= 255
-				row.Destinations = append(row.Destinations, manifest.Destination{DestinationID: dm.DestinationID + "!", BindingIncarnationID: dm.BindingIncarnationID, EntryIncarnationID: row.EntryIncarnationID, ServiceContractID: dm.ServiceContractID, ConsumerLocator: dm.ConsumerLocator + "!", TargetContractID: dm.TargetContractID, CanonicalTarget: dm.CanonicalTarget, TargetData: data, PayloadEncoding: dm.PayloadEncoding, PolicyPresent: dm.PolicyPresent, PolicyContractID: dm.PolicyContractID, PolicyData: policy, PolicyDigest: dm.PolicyDigest})
+				parameters := make([]byte, d.ConsumerParametersLength())
+				_, _ = d.CopyConsumerParameters(0, parameters)
+				row.Destinations = append(row.Destinations, manifest.Destination{DestinationID: dm.DestinationID + "!", BindingIncarnationID: dm.BindingIncarnationID, EntryIncarnationID: row.EntryIncarnationID, ServiceContractID: dm.ServiceContractID, ConsumerLocator: dm.ConsumerLocator + "!", TargetContractID: dm.TargetContractID, CanonicalTarget: dm.CanonicalTarget, TargetData: data, PayloadEncoding: dm.PayloadEncoding, ConsumerParameters: parameters, PolicyPresent: dm.PolicyPresent, PolicyContractID: dm.PolicyContractID, PolicyData: policy, PolicyDigest: dm.PolicyDigest})
 			}
 		}
 		changed.Entries = append(changed.Entries, row)

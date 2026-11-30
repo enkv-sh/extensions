@@ -49,6 +49,7 @@ func TestInterpretIndependentPublicFieldRefusals(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, change := range []func(*protocol.Target){
+		func(v *protocol.Target) { v.WriteSettings = []byte(`{"unsupported":true}`) },
 		func(v *protocol.Target) { v.ServiceContractID = "other" }, func(v *protocol.Target) { v.TargetContractID = "other" },
 		func(v *protocol.Target) { v.CanonicalTarget = "wrong" }, func(v *protocol.Target) { v.ConsumerLocator = "wrong" },
 		func(v *protocol.Target) { v.TargetData = []byte(`{"wrong":"data"}`) }, func(v *protocol.Target) { v.PayloadEncoding = 9 },

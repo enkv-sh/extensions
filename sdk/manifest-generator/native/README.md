@@ -1,6 +1,6 @@
 # Native manifest serving
 
-`Main` validates fixed native descriptors, the `manifest-wire-v2` argument and an
+`Main` validates fixed native descriptors, the `manifest-wire-v4` argument and an
 empty environment, then serves one operation through `Serve`. Descriptors 3, 4
 and 5 are request, artifact and status pipes. Standard descriptors must point to
 `/dev/null`; unexpected inheritable descriptors are refused.

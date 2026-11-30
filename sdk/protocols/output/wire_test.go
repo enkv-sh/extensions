@@ -24,7 +24,7 @@ func TestWireRejectsVersionKindIdentityAndTruncation(t *testing.T) {
 		"magic":         func(b []byte) { b[0] ^= 1 },
 		"version":       func(b []byte) { binary.BigEndian.PutUint16(b[4:6], 1) },
 		"old wire":      func(b []byte) { binary.BigEndian.PutUint16(b[4:6], 2) },
-		"previous wire": func(b []byte) { binary.BigEndian.PutUint16(b[4:6], 5) },
+		"previous wire": func(b []byte) { binary.BigEndian.PutUint16(b[4:6], 6) },
 		"kind":          func(b []byte) { b[6] = 99 },
 		"identity":      func(b []byte) { clear(b[7:39]) },
 		"length":        func(b []byte) { binary.BigEndian.PutUint32(b[39:43], 999) },
@@ -63,10 +63,10 @@ func TestWireRejectsVersionKindIdentityAndTruncation(t *testing.T) {
 }
 
 // full_only: false
-func TestWireV6ArmAndVersion(t *testing.T) {
+func TestWireV8ArmAndVersion(t *testing.T) {
 	// Independent vector: Python hashlib.sha256 over ASCII
-	// "ENKV/OUTPUT-WIRE/v6" followed by one NUL byte.
-	want, err := hex.DecodeString("c0432dd35c122a5bf0b44a58234ef9aef0a2cbeb48acd2169f4bc027f322dcf2")
+	// "ENKV/OUTPUT-WIRE/v8" followed by one NUL byte.
+	want, err := hex.DecodeString("a2cd040818ebc3731bf8d3d08f525ab94e8e7ad47780e5bdab98b6c41df7f827")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,7 +83,7 @@ func TestWireV6ArmAndVersion(t *testing.T) {
 	if err := WriteFrame(&encoded, Frame{Kind: KindArm, CorrelationID: id}); err != nil {
 		t.Fatal(err)
 	}
-	if got := binary.BigEndian.Uint16(encoded.Bytes()[4:6]); got != 6 {
+	if got := binary.BigEndian.Uint16(encoded.Bytes()[4:6]); got != 8 {
 		t.Fatalf("wire version=%d", got)
 	}
 	if body, err := ReadExpectedFrame(&encoded, KindArm, id, 0); err != nil || len(body) != 0 {
@@ -92,7 +92,7 @@ func TestWireV6ArmAndVersion(t *testing.T) {
 }
 
 // full_only: false
-func TestWireV6OneValuePayloadCeiling(t *testing.T) {
+func TestWireV8OneValuePayloadCeiling(t *testing.T) {
 	id := testID(7)
 	var frame bytes.Buffer
 	if err := WriteFrame(&frame, Frame{Kind: KindPayload, CorrelationID: id,

@@ -13,7 +13,7 @@ func TestInterpretPublicTargetAndAbsentPolicy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if d.ConfigContractID != ConfigContractID || d.ServiceContractID != ServiceContractID || d.Policy.Present() || len(d.Policy.Data) != 0 || !bytes.Equal(d.CanonicalSettings, []byte(`{"account":"123456789012","region":"us-east-1"}`)) {
+	if d.ConfigContractID != ConfigContractID || d.ServiceContractID != ServiceContractID || d.Policy.Present() || len(d.Policy.Data) != 0 || !bytes.Equal(d.CanonicalSettings, []byte(`{"account":"123456789012","region":"us-east-1","value_type":"string"}`)) {
 		t.Fatal("canonical destination facts", d)
 	}
 	for _, encoding := range []uint8{protocol.EncodingRaw, protocol.EncodingBase64} {
@@ -22,7 +22,7 @@ func TestInterpretPublicTargetAndAbsentPolicy(t *testing.T) {
 			t.Fatal(err)
 		}
 		_, err = ParseTarget(target)
-		if err != nil || target.CanonicalTarget != "arn:aws:secretsmanager:us-east-1:123456789012:secret:TOKEN" || target.PayloadEncoding != encoding {
+		if err != nil || target.CanonicalTarget != "arn:aws:secretsmanager:us-east-1:123456789012:secret:TOKEN" || target.PayloadEncoding != encoding || string(target.WriteSettings) != `{"value_type":"string"}` {
 			t.Fatal("exact target meaning", target, err)
 		}
 	}
@@ -44,6 +44,7 @@ func TestInterpretIndependentPublicFieldRefusals(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, change := range []func(*protocol.Target){
+		func(v *protocol.Target) { v.WriteSettings = []byte(`{"value_type":"other"}`) },
 		func(v *protocol.Target) { v.ServiceContractID = "other" }, func(v *protocol.Target) { v.TargetContractID = "other" },
 		func(v *protocol.Target) { v.CanonicalTarget = "wrong" }, func(v *protocol.Target) { v.ConsumerLocator = "wrong" },
 		func(v *protocol.Target) { v.TargetData = []byte(`{"wrong":"data"}`) }, func(v *protocol.Target) { v.PayloadEncoding = 9 },

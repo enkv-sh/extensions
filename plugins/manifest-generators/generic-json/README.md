@@ -1,6 +1,6 @@
 # Generic JSON manifest generator
 
-This Apache-2.0 Go module renders the `ENKV/CONSUMPTION-MANIFEST/v3` JSON
+This Apache-2.0 Go module renders the `ENKV/CONSUMPTION-MANIFEST/v5` JSON
 format through the public manifest SDK. It requires Go 1.27.0.
 
 The executable embeds its `cmd/enkv-manifest-generic-json/plugin.json`
@@ -77,3 +77,8 @@ From the module in that detached workspace, with dependencies available, run
 Maximum codec cases are marked separately for the project runner. Stable
 module names resolve through the repository's
 [distribution setup](../../../distribution/README.md).
+
+Each destination includes a nested `consumer_parameters` object. Absence emits
+`{}`. The output plugin owns its members. Rendering preserves exact numeric
+spellings and keeps all members within that object, including a member named
+`locator`. These selected parameters do not prove a successful remote write.

@@ -261,7 +261,7 @@ without force, and reads it back. It does not publish the draft.
 ```bash
 set -euo pipefail
 release_repository=enkv-sh/core
-release_tag=v0.1.0-beta.2
+release_tag=v0.1.0-beta.3
 release_source=FULL_40_HEX_REVIEWED_CANDIDATE_SOURCE_COMMIT
 release_checkout=/ABSOLUTE/OWNER/core
 release_remote="https://github.com/$release_repository.git"
@@ -318,3 +318,9 @@ GitHub documents draft visibility in the authenticated
 [release list](https://docs.github.com/en/rest/releases/releases#list-releases),
 [Git references](https://docs.github.com/en/rest/git/refs#get-a-reference), and
 [annotated tag objects](https://docs.github.com/en/rest/git/tags#get-a-tag).
+
+## Official plugin qualification
+
+Before candidate selection, run the [Extensions-owned qualification](qualification.md).
+It checks complete dependency approvals, all official executable variants and
+the required frozen-host evidence for the selected contract.

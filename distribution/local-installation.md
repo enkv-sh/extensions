@@ -32,7 +32,7 @@ checksum beside an untrusted download is insufficient by itself.
 openssl pkeyutl -verify -rawin -pubin \
   -inkey /absolute/trusted-cli-public.pem \
   -in checksums.txt -sigfile checksums.sig || exit 1
-archive=enkv-full-0.1.0-beta.2-darwin-arm64.tar.gz
+archive=enkv-full-0.1.0-beta.3-darwin-arm64.tar.gz
 expected=$(awk -v name="$archive" '$2 == name {print $1}' checksums.txt)
 actual=$(shasum -a 256 "$archive") || exit 1
 [ "$expected" = "${actual%% *}" ] || exit 1
@@ -44,7 +44,7 @@ This example installs the full macOS/arm64 beta archive. Select the correspondin
 Linux archive on Linux:
 
 ```sh
-archive=enkv-full-0.1.0-beta.2-darwin-arm64.tar.gz
+archive=enkv-full-0.1.0-beta.3-darwin-arm64.tar.gz
 mkdir /absolute/new-enkv || exit 1
 tar -xzf "$archive" -C /absolute/new-enkv || exit 1
 mkdir -p "$HOME/.local/bin" || exit 1

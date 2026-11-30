@@ -51,13 +51,13 @@ func TestPublicExecutionPreservesGCPContractsAndLocalRefusals(t *testing.T) {
 			}
 		})
 	}
-	expected, err := hex.DecodeString("944789df3799712ecdcf7189e4c250bedcd90ca6ffd313f819f88bd02547030b")
+	expected, err := hex.DecodeString("d2860f5da712dd69bcecbe7ec4426540e1c59b446dae2877109a3bebd56a23d3")
 	if err != nil {
 		t.Fatal(err)
 	}
 	var descriptorID protocol.ID
 	copy(descriptorID[:], expected)
-	if implementation.Identity() != (output.ImplementationIdentity{ProtocolID: sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v6\x00")), DescriptorID: descriptorID}) {
+	if implementation.Identity() != (output.ImplementationIdentity{ProtocolID: sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v8\x00")), DescriptorID: descriptorID}) {
 		t.Fatal("pre-build identity")
 	}
 	destination, err := implementation.NormalizeDestination(t.Context(), []byte(`{"project_number":"123456789012"}`))

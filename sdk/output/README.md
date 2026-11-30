@@ -133,18 +133,40 @@ no-effect results and unknown results cannot assign a locator.
 
 ## Native process
 
-The family uses output wire version 6. Its protocol identity is
-`SHA256("ENKV/OUTPUT-WIRE/v6" || NUL)`. The policy-action request has a maximum
+A target carries separate canonical public `WriteSettings` and
+`ConsumerParameters` objects. Absence is the empty form. Each present object
+is compact JSON, has at least one member and occupies at most 2,048 bytes.
+Duplicate decoded keys, invalid Unicode and insignificant whitespace refuse.
+`WriteSemanticsID` optionally names qualified stable write semantics across a
+target-record revision; repeating the default target contract is noncanonical.
+Target data and all present sections share 4,096 bytes, including each section's
+four-byte length. The wire stores encoding, capabilities, a three-bit section
+mask, present write/consumer/semantics blobs, and the four payload bounds.
+Locator mode follows the absence of the normalized locator.
+
+The family uses output wire version 8. Its protocol identity is
+`SHA256("ENKV/OUTPUT-WIRE/v8" || NUL)`. The policy-action request has a maximum
 body of 7,094 bytes plus the separate policy frame of at most 524,546 bytes;
 the closed result body is 36 bytes. Request correlation binds both exact bodies.
+
+Implement `ResourceContinuityImplementation` to qualify retained resource
+records without service access. The request fixes both contracts, original
+attempt, binding, exact public data, deadline and selected implementation.
+Return independently decoded resource keys of at most 1,024 bytes.
+The SDK requires equal keys and binds its reply to the complete request.
+Missing support or indeterminate interpretation refuses. The host separately
+checks the authenticated birth, ownership and deletion guards. This callback
+has no credentials, private payload or effect permission.
+`conformance.CheckResourceContinuityImplementation` checks raw callback
+expectations, unchanged borrowed inputs and exact serving correlation.
 
 `Main` accepts one mode argument, empty inherited environment, null standard
 streams, and `darwin/arm64` or `linux/amd64`:
 
 | Mode | Read FIFOs | Write FIFO | First unassigned descriptor |
 |---|---|---|---|
-| `output-wire-v6` | 3 control, 4 private inputs, 5 payload/arm | 6 result | 7 |
-| `output-public-v3` | 3 control | 4 result | 5 |
+| `output-wire-v8` | 3 control, 4 private inputs, 5 payload/arm | 6 result | 7 |
+| `output-public-v4` | 3 control | 4 result | 5 |
 
 Each descriptor has an exact access mode. Unassigned inheritable descriptors,
 including high numbers, are refused. `Main` closes its owned descriptors and

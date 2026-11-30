@@ -139,7 +139,7 @@ func actionBounds(capabilities protocol.ActionCapabilities, action protocol.Acti
 }
 func readTarget(t protocol.Target) (targetData, error) {
 	var v targetData
-	if !t.Valid() || t.ServiceContractID != serviceContract || t.TargetContractID != targetContract || t.Capabilities & ^actions != 0 || t.CreateValueBounds != actionBounds(t.Capabilities, protocol.ActionCreateWithValue) || t.WriteValueBounds != actionBounds(t.Capabilities, protocol.ActionWriteValue) || t.LocatorRequiresCreation || decodeJSON(t.TargetData, &v) != nil || !namespaceValid(v.Namespace) {
+	if !t.Valid() || len(t.WriteSettings) != 0 || len(t.ConsumerParameters) != 0 || t.WriteSemanticsID != "" || t.ServiceContractID != serviceContract || t.TargetContractID != targetContract || t.Capabilities & ^actions != 0 || t.CreateValueBounds != actionBounds(t.Capabilities, protocol.ActionCreateWithValue) || t.WriteValueBounds != actionBounds(t.Capabilities, protocol.ActionWriteValue) || t.LocatorRequiresCreation || decodeJSON(t.TargetData, &v) != nil || !namespaceValid(v.Namespace) {
 		return targetData{}, errLocalValue
 	}
 	ep, err := endpoint(v.Endpoint)
@@ -332,4 +332,27 @@ func (p *prepared) dispose() {
 // SelectPolicyAction refuses because local values have no publication policy.
 func (p *implementation) SelectPolicyAction(context.Context, output.PolicyActionSelection, protocol.Policy) (protocol.Action, error) {
 	return 0, errLocalValue
+}
+
+// QualifyResourceContinuity decodes each exact public local resource record.
+func (p *implementation) QualifyResourceContinuity(ctx context.Context, request protocol.ResourceContinuityRequest) (output.ResourceContinuity, error) {
+	if ctx == nil || ctx.Err() != nil || !request.Valid() || request.ServiceContractID != serviceContract {
+		return output.ResourceContinuity{}, errLocalValue
+	}
+	key := func(r protocol.ResourceRecord) ([]byte, error) {
+		t := protocol.Target{ServiceContractID: serviceContract, TargetContractID: r.TargetContractID, CanonicalTarget: r.CanonicalTarget, ConsumerLocator: r.ConsumerLocator, TargetData: r.TargetData, PayloadEncoding: r.PayloadEncoding, Capabilities: actions, CreateValueBounds: actionBounds(actions, protocol.ActionCreateWithValue), WriteValueBounds: actionBounds(actions, protocol.ActionWriteValue)}
+		if _, err := readTarget(t); err != nil {
+			return nil, err
+		}
+		return []byte(t.CanonicalTarget), nil
+	}
+	old, err := key(request.Original)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	current, err := key(request.Current)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	return output.ResourceContinuity{OriginalResourceKey: old, CurrentResourceKey: current}, nil
 }

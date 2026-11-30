@@ -68,10 +68,10 @@ use (
 )
 
 replace (
-    enkv.sh/sdk/artifact v0.1.1 => ./sdk/artifact
-    enkv.sh/sdk/protocols/output v0.1.0 => ./sdk/protocols/output
-    enkv.sh/sdk/output v0.1.1 => ./sdk/output
-    enkv.sh/sdk/examples/testservice v0.1.0 => ./sdk/examples/testservice
+    enkv.sh/sdk/artifact v0.1.3 => ./sdk/artifact
+    enkv.sh/sdk/protocols/output v0.1.3 => ./sdk/protocols/output
+    enkv.sh/sdk/output v0.1.3 => ./sdk/output
+    enkv.sh/sdk/examples/testservice v0.1.3 => ./sdk/examples/testservice
 )
 ```
 
@@ -96,7 +96,7 @@ acknowledgement is well framed.
 
 `plugin.json` is the author descriptor for `private-local-values`. It is embedded
 in the executable and declares output wire version 5. The SDK serves
-`output-public-v3` for passive checks and `output-wire-v6` for effects.
+`output-public-v4` for passive checks and `output-wire-v8` for effects.
 `output.Bind` checks its family and configuration declaration;
 the implementation then checks its declared credential route before serving.
 Build the public artifact tool from the kit, then capture the author module:
@@ -110,7 +110,7 @@ GOWORK=/absolute/output-kit/go.work go -C /absolute/output-kit/sdk/artifact buil
 Create the tools directory first. Stock Go 1.27.3 builds the current artifacts.
 The builder's `-versioned` route requires reachable compatible published versions
 of every required module. The current source kit uses the explicit workspace;
-its exact `v0.1.0` requirements are bound to the selected local owners.
+each exact required version is bound to its selected local owner.
 
 Authorize this build for one application in the trusted user settings file.
 The path is `~/Library/Application Support/enkv/plugins.json` on macOS, and

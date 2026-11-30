@@ -18,7 +18,7 @@ import (
 
 const (
 	// Version is the output frame version.
-	Version uint16 = 6
+	Version uint16 = 8
 	// HeaderLength is the frame header size in bytes, excluding its body.
 	HeaderLength = 43
 	// KindHello carries the initiating Hello.
@@ -71,6 +71,14 @@ const (
 	KindPolicyActionRequest uint8 = 19
 	// KindPolicyActionResult carries that action choice or refusal.
 	KindPolicyActionResult uint8 = 20
+	// KindResourceContinuityRequest qualifies original and current public resource records.
+	KindResourceContinuityRequest uint8 = 21
+	// KindResourceContinuityResult carries the scoped resource comparison or refusal.
+	KindResourceContinuityResult uint8 = 22
+	// MaximumResourceContinuityRequestBytes bounds both public resource records.
+	MaximumResourceContinuityRequestBytes = 32 << 10
+	// MaximumResourceContinuityResultBytes bounds the correlated public keys.
+	MaximumResourceContinuityResultBytes = 4 << 10
 	// MaximumPolicyActionRequestBytes bounds the exact public request body.
 	MaximumPolicyActionRequestBytes = 7094
 	// MaximumPolicyActionResultBytes bounds the closed result body.
@@ -98,9 +106,9 @@ type ID [32]byte
 // IsZero reports whether every identity byte is zero.
 func (id ID) IsZero() bool { return id == ID{} }
 
-// ProtocolID returns the exact identity of output wire version 6.
+// ProtocolID returns the exact identity of output wire version 8.
 func ProtocolID() ID {
-	return sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v6\x00"))
+	return sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v8\x00"))
 }
 
 // Frame carries a kind, nonzero correlation and opaque body. Body is borrowed
@@ -112,7 +120,7 @@ type Frame struct {
 	Body          []byte
 }
 
-func validKind(kind uint8) bool { return kind >= KindHello && kind <= KindPolicyActionResult }
+func validKind(kind uint8) bool { return kind >= KindHello && kind <= KindResourceContinuityResult }
 func zeroBodyKind(kind uint8) bool {
 	return kind == KindReadyForPayload || kind == KindPreparationRefused || kind == KindArm
 }

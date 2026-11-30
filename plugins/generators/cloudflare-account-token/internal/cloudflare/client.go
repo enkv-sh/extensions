@@ -79,7 +79,7 @@ func (c *Client) Execute(ctx context.Context, command provider.Command, bearer [
 	if !profile.ValidTag(account) || intentDigest == [32]byte{} || requestDigest == [32]byte{} {
 		return provider.SafeFacts{}, nil, ErrClient
 	}
-	userAgent := "enkv-generator-cloudflare/0.1.0"
+	userAgent := "enkv-generator-cloudflare/0.1.3"
 	var httpBody []byte
 	switch command.Action {
 	case provider.ActionCreate:

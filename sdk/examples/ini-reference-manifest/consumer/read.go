@@ -5,7 +5,9 @@ package consumer
 
 import (
 	"bufio"
+	"bytes"
 	"encoding/base64"
+	"encoding/json"
 	"errors"
 	"io"
 	"strconv"
@@ -26,7 +28,10 @@ type Document struct {
 
 // Reference identifies one secret destination and its consumer locator. It
 // supplies reference data only; it grants no service access or secret value.
-type Reference struct{ EntryName, DestinationID, ServiceContract, Locator string }
+type Reference struct {
+	EntryName, DestinationID, ServiceContract, TargetContract, Locator string
+	ConsumerParameters                                                 json.RawMessage
+}
 
 // Read borrows source and parses quoted fields, unique sections/keys, the
 // format marker and bounded entry counts. It does not close source. It returns
@@ -81,7 +86,7 @@ func Read(source io.Reader) (Document, error) {
 		return Document{}, err
 	}
 	header := document.Sections[document.Prefix+".manifest"]
-	if header["format"] != "example/ini-reference/v1" {
+	if header["format"] != "example/ini-reference/v3" {
 		return Document{}, ErrManifest
 	}
 	if _, err := count(header, "included_count", 512); err != nil {
@@ -193,8 +198,47 @@ func (d Document) References() ([]Reference, error) {
 			if len(locator) == 0 {
 				return nil, ErrManifest
 			}
-			references = append(references, Reference{string(name), string(id), string(service), string(locator)})
+			target, err := decode(destination, "target_contract_base64")
+			if err != nil {
+				return nil, err
+			}
+			parameters, err := decode(destination, "consumer_parameters_base64")
+			if err != nil {
+				return nil, err
+			}
+			if len(parameters) > 2048 {
+				return nil, ErrManifest
+			}
+			if len(parameters) != 0 {
+				var object map[string]json.RawMessage
+				if json.Unmarshal(parameters, &object) != nil || len(object) == 0 {
+					return nil, ErrManifest
+				}
+				var compact bytes.Buffer
+				if json.Compact(&compact, parameters) != nil || !bytes.Equal(compact.Bytes(), parameters) {
+					return nil, ErrManifest
+				}
+			}
+			references = append(references, Reference{EntryName: string(name), DestinationID: string(id), ServiceContract: string(service), TargetContract: string(target), Locator: string(locator), ConsumerParameters: parameters})
 		}
 	}
 	return references, nil
+}
+
+// AWSValueType returns the AWS consumer mode. Only the released AWS contract
+// pair gives absent parameters their historical binary meaning.
+func (r Reference) AWSValueType() (string, error) {
+	if r.ServiceContract != "ENKV/OUTPUT/AWS-SECRETS-MANAGER/v1" || r.TargetContract != "ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1" {
+		return "", ErrManifest
+	}
+	if len(r.ConsumerParameters) == 0 {
+		return "binary", nil
+	}
+	var parameters struct {
+		ValueType string `json:"value_type"`
+	}
+	if json.Unmarshal(r.ConsumerParameters, &parameters) != nil || (parameters.ValueType != "binary" && parameters.ValueType != "string") {
+		return "", ErrManifest
+	}
+	return parameters.ValueType, nil
 }

@@ -186,7 +186,7 @@ func CheckImplementation(ctx context.Context, serve Serve, implementation native
 	}
 	if !allZeroArtifact(returned[:cap(returned)]) || received.Header() != (manifest.Header{}) || received.EntryCount() != 0 || received.ExcludedCount() != 0 || received.Validate(auditContext) != manifest.InvalidInput ||
 		entry.Metadata() != (manifest.EntryMetadata{}) || entry.PlainLength() != 0 || entry.DestinationCount() != 0 || destination.Metadata() != (manifest.DestinationMetadata{}) ||
-		destination.PolicyLength() != 0 || destination.TargetDataLength() != 0 {
+		destination.PolicyLength() != 0 || destination.TargetDataLength() != 0 || destination.ConsumerParametersLength() != 0 {
 		return fail("disposal.borrowed_or_returned: backing not released")
 	}
 	if calls == 0 {

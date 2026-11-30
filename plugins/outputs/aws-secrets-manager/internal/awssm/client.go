@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"sync"
 	"time"
+	"unicode/utf8"
 
 	"enkv.sh/plugins/outputs/aws-secrets-manager/profile"
 	"enkv.sh/sdk/output"
@@ -141,7 +142,11 @@ func actionBody(command output.Preparation, target profile.Target, payload []byt
 		body := []byte(`{"ClientRequestToken":"` + hex.EncodeToString(command.AttemptID[:]) + `","Name":"` + target.Name + `"}`)
 		return "CreateSecret", body, nil
 	case protocol.ActionWriteValue:
-		body, err := putBody(target.ARN, command.AttemptID, payload)
+		valueType, err := profile.ValueType(command.Target)
+		if err != nil {
+			return "", nil, err
+		}
+		body, err := putBody(target.ARN, command.AttemptID, payload, valueType)
 		return "PutSecretValue", body, err
 	case protocol.ActionDeleteOwned, protocol.ActionDeleteReservedSlot:
 		secretID := target.ARN
@@ -204,26 +209,69 @@ func qualifiedResponse(command output.Preparation, target profile.Target, body [
 	}
 }
 
-func putBody(arn string, attempt protocol.ID, payload []byte) ([]byte, error) {
-	if _, err := profile.ParseOwnedInstance(arn); err != nil || attempt.IsZero() || len(payload) < 1 || len(payload) > MaximumRawValueBytes {
+func putBody(arn string, attempt protocol.ID, payload []byte, valueType uint8) ([]byte, error) {
+	if _, err := profile.ParseOwnedInstance(arn); err != nil || attempt.IsZero() || len(payload) < 1 || len(payload) > MaximumRawValueBytes || valueType > profile.ValueTypeString {
 		return nil, profile.ErrProfile
 	}
+	field := `","SecretBinary":"`
 	encodedLength := base64.StdEncoding.EncodedLen(len(payload))
-	result := make([]byte, 0, encodedLength+len(arn)+160)
+	if valueType == profile.ValueTypeString {
+		if !utf8.Valid(payload) {
+			return nil, profile.ErrProfile
+		}
+		field = `","SecretString":"`
+		encodedLength = len(payload)
+		for _, value := range payload {
+			switch {
+			case value < 0x20:
+				encodedLength += 5
+			case value == '"' || value == '\\':
+				encodedLength++
+			}
+		}
+	}
+	length := len(`{"ClientRequestToken":"`) + 64 + len(field) + encodedLength + len(`","SecretId":"`) + len(arn) + len(`","VersionStages":["AWSCURRENT"]}`)
+	if length > maximumBodyBytes {
+		return nil, profile.ErrProfile
+	}
+	result := make([]byte, 0, length)
 	result = append(result, `{"ClientRequestToken":"`...)
 	result = hex.AppendEncode(result, attempt[:])
-	result = append(result, `","SecretBinary":"`...)
-	start := len(result)
-	result = result[:start+encodedLength]
-	base64.StdEncoding.Encode(result[start:], payload)
+	result = append(result, field...)
+	if valueType == profile.ValueTypeString {
+		for _, value := range payload {
+			switch {
+			case value < 0x20:
+				const digits = "0123456789abcdef"
+				result = append(result, '\\', 'u', '0', '0', digits[value>>4], digits[value&15])
+			case value == '"' || value == '\\':
+				result = append(result, '\\', value)
+			default:
+				result = append(result, value)
+			}
+		}
+	} else {
+		start := len(result)
+		result = result[:start+encodedLength]
+		base64.StdEncoding.Encode(result[start:], payload)
+	}
 	result = append(result, `","SecretId":"`...)
 	result = append(result, arn...)
 	result = append(result, `","VersionStages":["AWSCURRENT"]}`...)
-	if len(result) > maximumBodyBytes {
-		clear(result)
-		return nil, profile.ErrProfile
-	}
 	return result, nil
+}
+
+func operationBodyLimit(operation string) int {
+	switch operation {
+	case "PutSecretValue":
+		return maximumBodyBytes
+	case "CreateSecret":
+		return maximumCreateBodyBytes
+	case "DeleteSecret":
+		return maximumDeleteBodyBytes
+	default:
+		return -1
+	}
 }
 
 // The guard advances before entering the base transport. Even a failed call
@@ -252,7 +300,7 @@ func (o *operationTransport) RoundTrip(req *http.Request) (*http.Response, error
 		req.Header.Get("X-Amz-Target") == "secretsmanager."+o.operation &&
 		req.Header.Get("Content-Type") == "application/x-amz-json-1.1" &&
 		req.Header.Get("Authorization") != "" && req.Header.Get("X-Amz-Date") != "" &&
-		req.ContentLength >= 0 && req.ContentLength <= maximumBodyBytes
+		req.ContentLength >= 0 && req.ContentLength <= int64(operationBodyLimit(o.operation))
 	if allowed {
 		o.entered = true
 	}

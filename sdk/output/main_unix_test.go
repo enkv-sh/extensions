@@ -20,7 +20,7 @@ import (
 func TestNativeMainModesAndDescriptorOwnership(t *testing.T) {
 	for _, passive := range []bool{false, true} {
 		t.Run(map[bool]string{false: "action", true: "passive"}[passive], func(t *testing.T) {
-			for _, condition := range []string{"complete", "ordinary exec", "arguments", "mode", "environment", "direction", "credential direction", "payload direction", "result direction", "type", "standard stream", "non-null character", "extra descriptor", "high descriptor", "close failure", "passive private descriptors"} {
+			for _, condition := range []string{"old native mode", "complete", "ordinary exec", "arguments", "mode", "environment", "direction", "credential direction", "payload direction", "result direction", "type", "standard stream", "non-null character", "extra descriptor", "high descriptor", "close failure", "passive private descriptors"} {
 				if passive && (condition == "credential direction" || condition == "payload direction") {
 					continue
 				}
@@ -51,9 +51,15 @@ func TestNativeMainModesAndDescriptorOwnership(t *testing.T) {
 					t.Cleanup(func() { closeFile(t, null) })
 					ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 					defer cancel()
-					mode := "output-wire-v6"
+					mode := "output-wire-v8"
 					if passive {
-						mode = "output-public-v3"
+						mode = "output-public-v4"
+					}
+					if condition == "old native mode" {
+						mode = "output-wire-v6"
+						if passive {
+							mode = "output-public-v3"
+						}
 					}
 					command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestNativeMainHelper$", "--", mode, condition)
 					command.Env = []string{}
@@ -117,6 +123,22 @@ func TestNativeMainModesAndDescriptorOwnership(t *testing.T) {
 					if want == 2 && len(b) != 0 {
 						t.Fatal("invalid native shape produced wire output")
 					}
+					if condition == "old native mode" {
+						expected, _ := fixture(t, passive, protocol.ActionCreateWithValue, []byte("payload"))
+						for _, input := range []struct {
+							read *os.File
+							want io.Reader
+						}{{controlRead, expected.Control}, {credentialRead, expected.Credential}, {payloadRead, expected.Payload}} {
+							remaining, err := io.ReadAll(input.read)
+							if err != nil {
+								t.Fatal(err)
+							}
+							original, err := io.ReadAll(input.want)
+							if err != nil || !bytes.Equal(remaining, original) {
+								t.Fatal("unsupported native mode consumed input", err)
+							}
+						}
+					}
 					if want != 2 {
 						expected, _ := fixture(t, passive, protocol.ActionCreateWithValue, []byte("payload"))
 						p := new(implementation)
@@ -161,7 +183,7 @@ func TestNativeMainHelper(t *testing.T) {
 	os.Args = []string{os.Args[0], mode}
 	os.Clearenv()
 	last := 6
-	if mode == "output-public-v3" {
+	if mode == "output-public-v4" {
 		last = 4
 	}
 	extraDescriptor := -1
@@ -219,7 +241,7 @@ func TestNativeMainHelper(t *testing.T) {
 	if _, found := os.LookupEnv("TOKEN"); found {
 		os.Exit(97)
 	}
-	if condition != "mode" {
+	if condition != "mode" && condition != "old native mode" {
 		for fd := 3; fd <= last; fd++ {
 			_, _, errno := syscall.Syscall(syscall.SYS_FCNTL, uintptr(fd), syscall.F_GETFD, 0)
 			if errno != syscall.EBADF {

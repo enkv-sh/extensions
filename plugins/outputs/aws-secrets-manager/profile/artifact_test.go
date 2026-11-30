@@ -18,8 +18,10 @@ func TestArtifactCredentialRecipeIdentities(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Independently derived with Python hashlib from the descriptor domain,
+	// big-endian JSON length and compact field-ordered descriptor JSON.
 	id, err := d.Identity()
-	if err != nil || id.String() != "f1c462b07394555dd7a2d602b48c678bb2b2f8901310cff5713a972fbc43d6c0" {
+	if err != nil || id.String() != "98eb98328517ad26e1dbd7163ed2cb2738d17c7e4610e7b3198a51d8fb9019e4" {
 		t.Fatal("independent exact descriptor identity", id, err)
 	}
 	route, err := credentialroute.Decode(d.Output.CredentialRoute)

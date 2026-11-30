@@ -108,7 +108,7 @@ func TestAWSPublicationRequestCompletePayload(t *testing.T) {
 					w.WriteHeader(400)
 					return
 				}
-				body, err := io.ReadAll(io.LimitReader(r.Body, maximumBodyBytes+1))
+				body, err := io.ReadAll(io.LimitReader(r.Body, int64(maximumBodyBytes+1)))
 				if err != nil || len(body) > maximumBodyBytes {
 					t.Error("body bound failed")
 					w.WriteHeader(400)
@@ -273,13 +273,13 @@ func TestAWSPublicationLocalBoundsAndAliases(t *testing.T) {
 		t.Fatal("header control byte admitted")
 	}
 	attempt := testID("attempt")
-	if body, err := putBody(testARN, attempt, bytes.Repeat([]byte{'x'}, MaximumRawValueBytes)); err != nil || len(body) > maximumBodyBytes {
+	if body, err := putBody(testARN, attempt, bytes.Repeat([]byte{'x'}, MaximumRawValueBytes), profile.ValueTypeBinary); err != nil || len(body) > maximumBodyBytes {
 		t.Fatalf("maximum body length=%d err=%v", len(body), err)
 	}
-	if _, err := putBody(testARN, attempt, nil); err == nil {
+	if _, err := putBody(testARN, attempt, nil, profile.ValueTypeBinary); err == nil {
 		t.Fatal("AWS SecretBinary zero-byte value admitted")
 	}
-	if _, err := putBody(testARN, attempt, make([]byte, MaximumRawValueBytes+1)); err == nil {
+	if _, err := putBody(testARN, attempt, make([]byte, MaximumRawValueBytes+1), profile.ValueTypeBinary); err == nil {
 		t.Fatal("AWS overlong raw value admitted")
 	}
 }
@@ -310,5 +310,37 @@ func TestAWSPassiveProfileBoundsAndExactCoordinate(t *testing.T) {
 		if _, err := implementation.CheckAction(t.Context(), actionForTest(request), policy); err == nil {
 			t.Fatal("noncanonical alias accepted", bad)
 		}
+	}
+}
+
+// full_only: false
+func TestAWSOmittedValueTypeWritesExactString(t *testing.T) {
+	payload := []byte("hello")
+	command, policy := testCommand(t, payload)
+	destination, err := profile.Normalize([]byte(`{"account":"123456789012","region":"ap-southeast-2"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	command.Target, err = profile.Derive(destination, "enkv-output", protocol.EncodingRaw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	posts := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		posts++
+		var fields map[string]json.RawMessage
+		if json.NewDecoder(r.Body).Decode(&fields) != nil {
+			t.Error("invalid request JSON")
+		}
+		var text string
+		if json.Unmarshal(fields["SecretString"], &text) != nil || text != "hello" || fields["SecretBinary"] != nil || len(fields) != 4 {
+			t.Error("default publication must carry exactly SecretString hello")
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"ARN": testARN, "Name": "enkv-output", "VersionId": hex.EncodeToString(command.AttemptID[:]), "VersionStages": []string{"AWSCURRENT"}})
+	}))
+	defer server.Close()
+	result, err := testImplementation(server).execute(t.Context(), command, policy, payload, testCredential(""))
+	if err != nil || result.Class != protocol.ClassAcknowledged || posts != 1 {
+		t.Fatalf("result=%#v err=%v requests=%d", result, err, posts)
 	}
 }

@@ -32,6 +32,8 @@ func writeDestination(w *jsonwriter.Writer, d manifest.DestinationView) {
 	default:
 		w.Refuse(manifest.InvalidInput)
 	}
+	w.Literal(`,"consumer_parameters":`)
+	w.ConsumerParameters(d)
 	w.Literal(`,"consumer_policy":`)
 	if !m.PolicyPresent {
 		w.Literal(`null`)

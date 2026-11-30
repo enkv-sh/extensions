@@ -17,9 +17,9 @@ import (
 )
 
 // Independent Python compact JSON/Base64/SHA-256; no production renderer.
-const mixedLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"exact-recipient","entry_mode":"exact-names"},"service_filter":null,"plain":{"binary":{"entry_incarnation_id":"0505050505050505050505050505050505050505050505050505050505050505","encoding":"base64","value":"AP8="}},"secrets":{"token":{"entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","destinations":[{"destination_id":"primary","binding_incarnation_id":"0707070707070707070707070707070707070707070707070707070707070707","entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","service_contract_id":"aws-secrets-manager/service/v1","consumer_locator":"arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT","target_contract_id":"target/v1","canonical_target":"account/key","target_data_base64":"AP8=","payload_encoding":"raw","consumer_policy":null}]}},"excluded_entries":[],"evidence_limit":"authorized-input-and-exact-bytes"}}`
-const excludedLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"current-authority","entry_mode":"all-authorized"},"service_filter":null,"plain":{},"secrets":{},"excluded_entries":[{"name":"","entry_incarnation_id":"0505050505050505050505050505050505050505050505050505050505050505","reason":"no-output"}],"evidence_limit":"authorized-input-and-exact-bytes"}}`
-const organizationLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"exact-recipient","entry_mode":"exact-names"},"service_filter":"github-actions/service/v1","plain":{},"secrets":{"token":{"entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","destinations":[{"destination_id":"primary","binding_incarnation_id":"0707070707070707070707070707070707070707070707070707070707070707","entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","service_contract_id":"github-actions/service/v1","consumer_locator":"orgs/o/actions/secrets/TOKEN","target_contract_id":"target/v1","canonical_target":"account/key","target_data_base64":"AP8=","payload_encoding":"raw","consumer_policy":{"contract_id":"github-actions/organization-policy/v1","data_base64":"AQf/","digest":"0909090909090909090909090909090909090909090909090909090909090909"}}]}},"excluded_entries":[],"evidence_limit":"authorized-input-and-exact-bytes"}}`
+const mixedLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"exact-recipient","entry_mode":"exact-names"},"service_filter":null,"plain":{"binary":{"entry_incarnation_id":"0505050505050505050505050505050505050505050505050505050505050505","encoding":"base64","value":"AP8="}},"secrets":{"token":{"entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","destinations":[{"destination_id":"primary","binding_incarnation_id":"0707070707070707070707070707070707070707070707070707070707070707","entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","service_contract_id":"ENKV/OUTPUT/AWS-SECRETS-MANAGER/v1","consumer_locator":"arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT","target_contract_id":"ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1","canonical_target":"account/key","target_data_base64":"AP8=","payload_encoding":"raw","consumer_parameters":{},"consumer_policy":null}]}},"excluded_entries":[],"evidence_limit":"authorized-input-and-exact-bytes"}}`
+const excludedLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"current-authority","entry_mode":"all-authorized"},"service_filter":null,"plain":{},"secrets":{},"excluded_entries":[{"name":"","entry_incarnation_id":"0505050505050505050505050505050505050505050505050505050505050505","reason":"no-output"}],"evidence_limit":"authorized-input-and-exact-bytes"}}`
+const organizationLiteral = `{"enkv":{"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","config_contract_id":"ENKV/OPENTOFU-TFVARS-CONFIG/v1","observation":{"domain_id":"0101010101010101010101010101010101010101010101010101010101010101","head_revision_id":"0202020202020202020202020202020202020202020202020202020202020202","snapshot_id":"0303030303030303030303030303030303030303030303030303030303030303"},"target_recipient_id":"0404040404040404040404040404040404040404040404040404040404040404","selection":{"target_mode":"exact-recipient","entry_mode":"exact-names"},"service_filter":"github-actions/service/v1","plain":{},"secrets":{"token":{"entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","destinations":[{"destination_id":"primary","binding_incarnation_id":"0707070707070707070707070707070707070707070707070707070707070707","entry_incarnation_id":"0606060606060606060606060606060606060606060606060606060606060606","service_contract_id":"github-actions/service/v1","consumer_locator":"orgs/o/actions/secrets/TOKEN","target_contract_id":"ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1","canonical_target":"account/key","target_data_base64":"AP8=","payload_encoding":"raw","consumer_parameters":{},"consumer_policy":{"contract_id":"github-actions/organization-policy/v1","data_base64":"AQf/","digest":"0909090909090909090909090909090909090909090909090909090909090909"}}]}},"excluded_entries":[],"evidence_limit":"authorized-input-and-exact-bytes"}}`
 
 func openTofuFixtureID(n byte) (id manifest.ID) {
 	for i := range id {
@@ -37,7 +37,7 @@ func openTofuNamedFixture(kind string) *manifest.Projection {
 		p.ResolvedEntries = []manifest.EntryIdentity{{Name: "", EntryIncarnationID: id(5)}}
 		return p
 	}
-	d := manifest.Destination{DestinationID: "primary", BindingIncarnationID: id(7), EntryIncarnationID: id(6), ServiceContractID: "aws-secrets-manager/service/v1", ConsumerLocator: "arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT", TargetContractID: "target/v1", CanonicalTarget: "account/key", TargetData: []byte{0, 255}, PayloadEncoding: manifest.EncodingRaw}
+	d := manifest.Destination{DestinationID: "primary", BindingIncarnationID: id(7), EntryIncarnationID: id(6), ServiceContractID: "ENKV/OUTPUT/AWS-SECRETS-MANAGER/v1", ConsumerLocator: "arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT", TargetContractID: "ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1", CanonicalTarget: "account/key", TargetData: []byte{0, 255}, PayloadEncoding: manifest.EncodingRaw}
 	if kind == "organization" {
 		service := "github-actions/service/v1"
 		p.ServiceFilter = &service
@@ -76,7 +76,7 @@ func TestOpenTofuPublicRendererExactMixedVector(t *testing.T) {
 		t.Fatal("independent mixed vector", r.Failure)
 	}
 	digest := sha256.Sum256(r.Artifact)
-	if len(r.Artifact) != 1473 || hex.EncodeToString(digest[:]) != "ffdf7985fb1eade1070348968437edc0b04e420716544da75d12d7123b4cf6f2" {
+	if len(r.Artifact) != 1534 || hex.EncodeToString(digest[:]) != "106afe0c8aa784444ad0ef5b2a2cd1ac7b0e3677625e8968722322ebb8593bb1" {
 		t.Fatal("mixed length/digest")
 	}
 	var doc struct {
@@ -111,9 +111,9 @@ func TestOpenTofuOriginalProjectionAndCanonicalMaps(t *testing.T) {
 		name, literal, digest string
 		length                int
 	}{
-		{"mixed", mixedLiteral, "ffdf7985fb1eade1070348968437edc0b04e420716544da75d12d7123b4cf6f2", 1473},
-		{"excluded", excludedLiteral, "140ce735f6e16995931ad43f223add32ef3036e320254c58c676529735df91a3", 835},
-		{"organization", organizationLiteral, "6ec0f91a85f4e4921fa2f44df7b6b45f7146631be8d2822e92828029b0692c38", 1448},
+		{"mixed", mixedLiteral, "106afe0c8aa784444ad0ef5b2a2cd1ac7b0e3677625e8968722322ebb8593bb1", 1534},
+		{"excluded", excludedLiteral, "25cf9291860ab4e01e306ac69b5d86fbbd316f332f7660c54e170c0b5c3632dc", 835},
+		{"organization", organizationLiteral, "bc65cbb2c2a6b2a05bc17f1f36144afa9ffce8f4b0c6c26b1aa463db845b6d54", 1505},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			p := openTofuNamedFixture(test.name)
@@ -129,11 +129,11 @@ func TestOpenTofuOriginalProjectionAndCanonicalMaps(t *testing.T) {
 		})
 	}
 	changes := []struct{ name, old, new string }{
-		{"schema", `"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2"`, `"schema":"other"`}, {"format", `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2"`, `"format_contract_id":"other"`}, {"config", `ENKV/OPENTOFU-TFVARS-CONFIG/v1`, `other/config`},
+		{"schema", `"schema":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4"`, `"schema":"other"`}, {"format", `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4"`, `"format_contract_id":"other"`}, {"config", `ENKV/OPENTOFU-TFVARS-CONFIG/v1`, `other/config`},
 		{"domain", strings.Repeat("01", 32), strings.Repeat("09", 32)}, {"head", strings.Repeat("02", 32), strings.Repeat("09", 32)}, {"snapshot", strings.Repeat("03", 32), strings.Repeat("09", 32)}, {"recipient", strings.Repeat("04", 32), strings.Repeat("09", 32)},
 		{"target-mode", `exact-recipient`, `current-authority`}, {"entry-mode", `exact-names`, `all-authorized`}, {"service-filter", `"service_filter":null`, `"service_filter":"private/service"`}, {"plain-name", `"binary":{`, `"other":{`}, {"plain-incarnation", strings.Repeat("05", 32), strings.Repeat("09", 32)}, {"plain-encoding", `"encoding":"base64"`, `"encoding":"raw"`}, {"plain-pad-bits", `AP8=`, `AP9=`},
 		{"secret-name", `"token":{`, `"other":{`}, {"secret-incarnation", `"entry_incarnation_id":"` + strings.Repeat("06", 32) + `","destinations"`, `"entry_incarnation_id":"` + strings.Repeat("09", 32) + `","destinations"`}, {"destination", `"destination_id":"primary"`, `"destination_id":"other"`}, {"binding", strings.Repeat("07", 32), strings.Repeat("09", 32)},
-		{"destination-incarnation", `"entry_incarnation_id":"` + strings.Repeat("06", 32) + `","service_contract_id"`, `"entry_incarnation_id":"` + strings.Repeat("09", 32) + `","service_contract_id"`}, {"service", `aws-secrets-manager/service/v1`, `private/service/v1`}, {"locator", `example-AbCdEf?stage=AWSCURRENT`, `other-AbCdEf?stage=AWSCURRENT`}, {"target-contract", `target/v1`, `target/v2`}, {"canonical-target", `account/key`, `account/other`}, {"target-data", `"target_data_base64":"AP8="`, `"target_data_base64":"Af8="`}, {"encoding", `"payload_encoding":"raw"`, `"payload_encoding":"base64"`}, {"policy", `"consumer_policy":null`, `"consumer_policy":{}`}, {"evidence", `authorized-input-and-exact-bytes`, `other-evidence`}, {"extra", `"evidence_limit":`, `"extra":null,"evidence_limit":`}, {"duplicate-format", `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2"`, `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v2"`},
+		{"destination-incarnation", `"entry_incarnation_id":"` + strings.Repeat("06", 32) + `","service_contract_id"`, `"entry_incarnation_id":"` + strings.Repeat("09", 32) + `","service_contract_id"`}, {"service", `ENKV/OUTPUT/AWS-SECRETS-MANAGER/v1`, `private/service/v1`}, {"locator", `example-AbCdEf?stage=AWSCURRENT`, `other-AbCdEf?stage=AWSCURRENT`}, {"target-contract", `ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1`, `target/v2`}, {"canonical-target", `account/key`, `account/other`}, {"target-data", `"target_data_base64":"AP8="`, `"target_data_base64":"Af8="`}, {"encoding", `"payload_encoding":"raw"`, `"payload_encoding":"base64"`}, {"policy", `"consumer_policy":null`, `"consumer_policy":{}`}, {"evidence", `authorized-input-and-exact-bytes`, `other-evidence`}, {"extra", `"evidence_limit":`, `"extra":null,"evidence_limit":`}, {"duplicate-format", `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4"`, `"format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4","format_contract_id":"ENKV/OPENTOFU-TFVARS-MANIFEST/v4"`},
 	}
 	for _, test := range changes {
 		t.Run(test.name, func(t *testing.T) {
@@ -188,8 +188,9 @@ func TestOpenTofuConsumerFixtureKeepsReferencesAndBinary(t *testing.T) {
 			} `json:"plain"`
 			Secrets map[string]struct {
 				Destinations []struct {
-					ID      string `json:"destination_id"`
-					Locator string `json:"consumer_locator"`
+					ID                 string                     `json:"destination_id"`
+					Locator            string                     `json:"consumer_locator"`
+					ConsumerParameters map[string]json.RawMessage `json:"consumer_parameters"`
 				} `json:"destinations"`
 			} `json:"secrets"`
 		} `json:"enkv"`
@@ -202,7 +203,7 @@ func TestOpenTofuConsumerFixtureKeepsReferencesAndBinary(t *testing.T) {
 		t.Fatal("consumer format and binary", err)
 	}
 	url, err := base64.StdEncoding.Strict().DecodeString(doc.Enkv.Plain["service_url"].Value)
-	if err != nil || string(url) != "https://example.invalid" || len(doc.Enkv.Secrets["api_token"].Destinations) != 1 || doc.Enkv.Secrets["api_token"].Destinations[0].ID != "primary" || doc.Enkv.Secrets["api_token"].Destinations[0].Locator != "arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT" {
+	if err != nil || string(url) != "https://example.invalid" || len(doc.Enkv.Secrets["api_token"].Destinations) != 1 || doc.Enkv.Secrets["api_token"].Destinations[0].ID != "primary" || doc.Enkv.Secrets["api_token"].Destinations[0].ConsumerParameters == nil || len(doc.Enkv.Secrets["api_token"].Destinations[0].ConsumerParameters) != 0 || doc.Enkv.Secrets["api_token"].Destinations[0].Locator != "arn:aws:secretsmanager:us-east-1:123456789012:secret:example-AbCdEf?stage=AWSCURRENT" {
 		t.Fatal("consumer keeps inert complete reference", err)
 	}
 }
@@ -218,4 +219,24 @@ func implementationForTest(t *testing.T) native.Implementation {
 		t.Fatal(err)
 	}
 	return implementation
+}
+
+// full_only: false
+func TestOpenTofuManifestPreservesConsumerParameters(t *testing.T) {
+	for _, parameters := range []string{"", `{"value_type":"string"}`, `{"number":9007199254740993}`} {
+		t.Run(parameters, func(t *testing.T) {
+			projection := openTofuNamedFixture("mixed")
+			projection.Entries[1].Destinations[0].ConsumerParameters = []byte(parameters)
+			object := parameters
+			if object == "" {
+				object = "{}"
+			}
+			expected := strings.Replace(mixedLiteral, `"consumer_parameters":{}`, `"consumer_parameters":`+object, 1)
+			artifact := Render(t.Context(), manifest.Borrow(projection))
+			defer clear(artifact.Artifact[:cap(artifact.Artifact)])
+			if artifact.Failure != "" || string(artifact.Artifact) != expected {
+				t.Fatal("consumer parameters changed", artifact.Failure)
+			}
+		})
+	}
 }

@@ -7,7 +7,7 @@ import (
 )
 
 // Schema identifies the exact artifact grammar.
-const Schema = "ENKV/CONSUMPTION-MANIFEST/v3"
+const Schema = "ENKV/CONSUMPTION-MANIFEST/v5"
 
 // FormatContractID identifies the format semantics and equals Schema.
 const FormatContractID = Schema

@@ -14,8 +14,10 @@ region:
 {"account":"123456789012","region":"ap-southeast-2"}
 ```
 
-Both fields are required strings with no defaults. Unknown and duplicate fields
-are refused. `account` is exactly twelve decimal digits. `region` must occur in
+The account and region are required strings. The optional `value_type` is
+`string` by default. Set `value_type: binary` to deliver arbitrary bytes.
+Null, empty, incorrectly cased, non-string, unknown and duplicate fields are
+refused. `account` is exactly twelve decimal digits. `region` must occur in
 the plugin's [commercial-region list](profile/profile.go); GovCloud and China
 partitions are unsupported. Entry names use 1–512 ASCII bytes from
 `A–Z a–z 0–9 / _ + = . @ -`.
@@ -40,9 +42,18 @@ interpretation use no credentials or service calls. Canonical validation checks
 the exact retained settings without adding defaults.
 
 The supported actions are create empty, write value, delete owned and delete
-reserved slot. Writes accept 1–65,536 prepared bytes. Crypto supplies raw or
-standard padded Base64 bytes; the plugin puts them in the service request. Empty
-application values cannot use this implementation's value-write action.
+reserved slot. Writes accept 1–65,536 delivered bytes in either mode. The entry's
+`output_encoding` first selects raw or standard padded Base64 bytes. String
+mode requires valid UTF-8 and writes those exact bytes as `SecretString`.
+Binary mode writes them as `SecretBinary`, with AWS transport Base64 applied
+inside the plugin. Empty application values cannot use the value-write action.
+
+| `value_type` | `output_encoding` | Input | AWS value |
+|---|---|---|---|
+| omitted or `string` | `raw` | `hello` | `SecretString` text `hello` |
+| `string` | `base64` | bytes `00 FF` | `SecretString` text `AP8=` |
+| `binary` | `raw` | bytes `00 FF` | `SecretBinary` bytes `00 FF` |
+| `binary` | `base64` | bytes `00 FF` | `SecretBinary` ASCII bytes `AP8=` |
 
 Creation returns the complete service-assigned ARN and a consumer reference with
 `?stage=AWSCURRENT`. Until its acknowledgement, a planned ARN does not establish
@@ -50,12 +61,27 @@ that consumer reference. Retained target data preserve the account, region and
 secret name for guarded deletion after an output binding is removed.
 
 The plugin has no policy, KMS-key, replica, rotation or endpoint settings. It
-creates an empty secret, writes `SecretBinary` with `AWSCURRENT`, and requests
+creates an empty secret, writes the selected value field with `AWSCURRENT`, and requests
 seven-day recovery on deletion. A deletion acknowledgement establishes the
 accepted schedule, not permanent erasure. See the AWS API contracts for
 [creation](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_CreateSecret.html),
 [value writes](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_PutSecretValue.html)
 and [deletion](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_DeleteSecret.html).
+
+## Upgrade an existing destination
+
+Update applications that read `SecretBinary` to read the selected field before
+publishing a string version. Set `value_type: binary` in ordinary destination
+settings before apply and publication when the application needs to keep binary
+values. An exact recovered canonical destination with only account and region
+retains its historical binary selection.
+
+Installing, opening, preparing or applying configuration alone leaves the remote
+version in place. A field-only edit schedules one eligible value write at the
+same ARN, and that write creates a new `AWSCURRENT` version. Previous versions
+keep their original field. Repeating an acknowledged publication is a no-op.
+ECS receives an injected environment value at task startup, so start a fresh task
+after publication. [ECS startup behavior](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html)
 
 ## Credentials and effects
 

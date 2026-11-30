@@ -127,6 +127,8 @@ func (i Implementation) Prepare(ctx context.Context, c output.Preparation, p pro
 		return nil, profile.ErrProfile
 	}
 	c.Target.TargetData = bytes.Clone(c.Target.TargetData)
+	c.Target.WriteSettings = bytes.Clone(c.Target.WriteSettings)
+	c.Target.ConsumerParameters = bytes.Clone(c.Target.ConsumerParameters)
 	return &prepared{implementation: i, command: c, policy: p, credential: wire}, nil
 }
 
@@ -158,6 +160,8 @@ func (p *prepared) Close() error {
 	p.closed = true
 	clear(p.credential)
 	p.credential = nil
+	clear(p.command.Target.WriteSettings)
+	clear(p.command.Target.ConsumerParameters)
 	clear(p.command.Target.TargetData)
 	p.command.Target.TargetData = nil
 	if closer, ok := p.implementation.transport.(interface{ CloseIdleConnections() }); ok {
@@ -169,4 +173,21 @@ func (p *prepared) Close() error {
 // SelectPolicyAction refuses because this plugin has no publication policy.
 func (i Implementation) SelectPolicyAction(context.Context, output.PolicyActionSelection, protocol.Policy) (protocol.Action, error) {
 	return 0, profile.ErrProfile
+}
+
+// QualifyResourceContinuity independently decodes both retained resource
+// records without credentials, service requests or an ownership inference.
+func (i Implementation) QualifyResourceContinuity(ctx context.Context, request protocol.ResourceContinuityRequest) (output.ResourceContinuity, error) {
+	if ctx == nil || ctx.Err() != nil || !request.Valid() || request.ServiceContractID != profile.ServiceContractID {
+		return output.ResourceContinuity{}, profile.ErrProfile
+	}
+	old, err := profile.ResourceKey(request.Original)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	current, err := profile.ResourceKey(request.Current)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	return output.ResourceContinuity{OriginalResourceKey: old, CurrentResourceKey: current}, nil
 }

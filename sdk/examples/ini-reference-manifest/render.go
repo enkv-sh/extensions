@@ -122,6 +122,7 @@ func render(ctx context.Context, view manifest.View) manifest.Result {
 					encoding = "base64"
 				}
 				field(w, "payload_encoding", encoding)
+				blobField(w, "consumer_parameters_base64", d.ConsumerParametersLength(), manifest.MaxConsumerParametersBytes, d.CopyConsumerParameters)
 				field(w, "policy_present", strconv.FormatBool(m.PolicyPresent))
 				encodedField(w, "policy_contract_base64", m.PolicyContractID)
 				if m.PolicyPresent {

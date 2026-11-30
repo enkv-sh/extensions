@@ -31,10 +31,10 @@ func literalID(b []byte, first byte) []byte {
 // This is the exact empty projection layout from the specification. It uses no
 // production codec or reader to derive the expected bytes.
 func emptyRequestLiteral() []byte {
-	b := append([]byte("ENKV/MANIFEST/v2\x00"), 2)
+	b := append([]byte("ENKV/MANIFEST/v4\x00"), 2)
 	b = literalID(b, 8)
 	b = literalID(b, 9)
-	for _, text := range []string{"ENKV/CONSUMPTION-PROJECTION/v1", "private/format", "private/settings", "{}"} {
+	for _, text := range []string{"ENKV/CONSUMPTION-PROJECTION/v3", "private/format", "private/settings", "{}"} {
 		b = literalText(b, text)
 	}
 	b = append(b, 2, 2, 0)
@@ -46,6 +46,9 @@ func emptyRequestLiteral() []byte {
 
 // full_only: false
 func TestRequestMatchesIndependentLiteralAndExactEOF(t *testing.T) {
+	if Version != 4 || ProtocolID() != (manifest.ID{0xca, 0xea, 0xab, 0x56, 0xe2, 0xe2, 0x4f, 0xb1, 0xf3, 0x35, 0x1b, 0xc4, 0xce, 0xe4, 0xc6, 0xcb, 0x60, 0x67, 0x90, 0x18, 0x95, 0xe4, 0x86, 0x56, 0x86, 0x47, 0x30, 0xe1, 0x21, 0xda, 0x6c, 0xdf}) {
+		t.Fatal("manifest protocol identity differs")
+	}
 	var encoded bytes.Buffer
 	if err := WriteRequest(t.Context(), &encoded, renderFixture(projectionFixture())); err != nil {
 		t.Fatal(err)
@@ -59,6 +62,12 @@ func TestRequestMatchesIndependentLiteralAndExactEOF(t *testing.T) {
 		t.Fatal(got.Operation, f, err)
 	}
 	Dispose(&got)
+	for _, version := range []string{"v2", "v3"} {
+		bad := bytes.Replace(want, []byte("ENKV/MANIFEST/v4"), []byte("ENKV/MANIFEST/"+version), 1)
+		if request, failure, err := ReadRequest(t.Context(), bytes.NewReader(bad)); err != nil || failure == "" || request.Projection != nil {
+			t.Fatal("unsupported version delivered projection", version, failure, err)
+		}
+	}
 	for _, bad := range [][]byte{want[:len(want)-1], append(append([]byte(nil), want...), 0)} {
 		request, f, err := ReadRequest(t.Context(), bytes.NewReader(bad))
 		if err == nil && f == "" || request.Projection != nil {
@@ -83,7 +92,7 @@ func TestStatusHasClosedCodesLengthsAndEOF(t *testing.T) {
 			t.Fatal(got, err, encoded.Len())
 		}
 	}
-	want := append([]byte("ENKV/MANIFEST/v2\x00"), 8)
+	want := append([]byte("ENKV/MANIFEST/v4\x00"), 8)
 	want = append(want, make([]byte, 31)...)
 	want = append(want, 0, 0, 0, 0, 0, 0, 0, 0, 3)
 	var encoded bytes.Buffer
@@ -171,7 +180,7 @@ func TestRequestRoundTripsDestinationsPoliciesAndExcludedPartition(t *testing.T)
 	p := projectionFixture()
 	service := "private/values/v42"
 	p.ServiceFilter = &service
-	p.Entries = []manifest.Entry{{Name: "a", EntryIncarnationID: manifest.ID{5}, Kind: manifest.Plain, PlainValue: []byte{0, 255}}, {Name: "b", EntryIncarnationID: manifest.ID{6}, Kind: manifest.Secret, Destinations: []manifest.Destination{{DestinationID: "private", ServiceContractID: service, ConsumerLocator: "http://local/key", TargetContractID: "private/target", CanonicalTarget: "account/key", TargetData: []byte{0, 1, 255}, PolicyContractID: "private/policy", PolicyData: []byte{0xff, 0, 42}, BindingIncarnationID: manifest.ID{7}, EntryIncarnationID: manifest.ID{6}, PolicyDigest: manifest.ID{10}, PayloadEncoding: manifest.EncodingBase64, PolicyPresent: true}}}}
+	p.Entries = []manifest.Entry{{Name: "a", EntryIncarnationID: manifest.ID{5}, Kind: manifest.Plain, PlainValue: []byte{0, 255}}, {Name: "b", EntryIncarnationID: manifest.ID{6}, Kind: manifest.Secret, Destinations: []manifest.Destination{{DestinationID: "private", ServiceContractID: service, ConsumerLocator: "http://local/key", TargetContractID: "private/target", CanonicalTarget: "account/key", TargetData: []byte{0, 1, 255}, PolicyContractID: "private/policy", PolicyData: []byte{0xff, 0, 42}, BindingIncarnationID: manifest.ID{7}, EntryIncarnationID: manifest.ID{6}, PolicyDigest: manifest.ID{10}, PayloadEncoding: manifest.EncodingBase64, ConsumerParameters: []byte(`{"mode":255}`), PolicyPresent: true}}}}
 	p.ExcludedEntries = []manifest.ExcludedEntry{{Name: "c", EntryIncarnationID: manifest.ID{11}, Reason: manifest.NoMatchingService}}
 	p.ResolvedEntries = []manifest.EntryIdentity{{Name: "a", EntryIncarnationID: manifest.ID{5}}, {Name: "b", EntryIncarnationID: manifest.ID{6}}, {Name: "c", EntryIncarnationID: manifest.ID{11}}}
 	var encoded bytes.Buffer
@@ -187,16 +196,17 @@ func TestRequestRoundTripsDestinationsPoliciesAndExcludedPartition(t *testing.T)
 		t.Fatal("round trip", err)
 	}
 	clear(encoded.Bytes())
-	if got.Projection.Entries[0].PlainValue[1] != 255 || got.Projection.Entries[1].Destinations[0].PolicyData[0] != 255 {
+	if !bytes.Equal(got.Projection.Entries[1].Destinations[0].ConsumerParameters, []byte(`{"mode":255}`)) || got.Projection.Entries[0].PlainValue[1] != 255 || got.Projection.Entries[1].Destinations[0].PolicyData[0] != 255 {
 		t.Fatal("decoder borrowed wire backing")
 	}
 	plain := got.Projection.Entries[0].PlainValue
 	target := got.Projection.Entries[1].Destinations[0].TargetData
 	policy := got.Projection.Entries[1].Destinations[0].PolicyData
+	parameters := got.Projection.Entries[1].Destinations[0].ConsumerParameters
 	settings := got.Projection.Settings
 	view := manifest.Borrow(got.Projection)
 	Dispose(&got)
-	if !allZero(plain) || !allZero(target) || !allZero(policy) || !allZero(settings) || view.Header() != (manifest.Header{}) {
+	if !allZero(plain) || !allZero(target) || !allZero(policy) || !allZero(parameters) || !allZero(settings) || view.Header() != (manifest.Header{}) {
 		t.Fatal("request disposal")
 	}
 }
@@ -212,7 +222,7 @@ func allZero(b []byte) bool {
 // full_only: false
 func TestSettingsRequestBindingCanonicalEqualityAndLimits(t *testing.T) {
 	request := Request{Operation: OperationValidateSettings, Correlation: manifest.ID{8}, DescriptorID: manifest.ID{9}, Settings: manifest.SettingsRequest{FormatContractID: "private/format", ConfigContractID: "private/settings", Settings: []byte(`{"prefix":"dev"}`)}}
-	want := append([]byte("ENKV/MANIFEST/v2\x00"), 1)
+	want := append([]byte("ENKV/MANIFEST/v4\x00"), 1)
 	want = literalID(want, 8)
 	want = literalID(want, 9)
 	want = literalText(want, "private/format")
@@ -409,5 +419,45 @@ func TestRequestLocatorBoundsAgreeWithTypedProjection(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+// full_only: false
+func TestRequestConsumerParametersMatchIndependentLiteral(t *testing.T) {
+	for _, parameters := range []string{"", `{"number":9007199254740993}`} {
+		p := projectionFixture()
+		p.Entries = []manifest.Entry{{Name: "token", EntryIncarnationID: manifest.ID{5}, Kind: manifest.Secret, Destinations: []manifest.Destination{{DestinationID: "slot", ServiceContractID: "service", ConsumerLocator: "locator", TargetContractID: "target", CanonicalTarget: "coordinate", TargetData: []byte{0, 255}, BindingIncarnationID: manifest.ID{6}, EntryIncarnationID: manifest.ID{5}, PayloadEncoding: manifest.EncodingRaw, ConsumerParameters: []byte(parameters)}}}}
+		p.ResolvedEntries = []manifest.EntryIdentity{{Name: "token", EntryIncarnationID: manifest.ID{5}}}
+		expected := emptyRequestLiteral()
+		expected = expected[:len(expected)-8]
+		expected = binary.BigEndian.AppendUint32(expected, 1)
+		expected = literalText(expected, "token")
+		expected = literalID(expected, 5)
+		expected = append(expected, 2)
+		expected = binary.BigEndian.AppendUint32(expected, 1)
+		for _, text := range []string{"slot", "service", "locator", "target", "coordinate", string([]byte{0, 255}), "", ""} {
+			expected = literalText(expected, text)
+		}
+		expected = literalID(expected, 6)
+		expected = literalID(expected, 5)
+		expected = literalID(expected, 0)
+		expected = append(expected, 1)
+		if parameters == "" {
+			expected = append(expected, 0)
+		} else {
+			expected = append(expected, 1)
+			expected = literalText(expected, parameters)
+		}
+		expected = append(expected, 0)
+		expected = binary.BigEndian.AppendUint32(expected, 0)
+		var encoded bytes.Buffer
+		if err := WriteRequest(t.Context(), &encoded, renderFixture(p)); err != nil || !bytes.Equal(encoded.Bytes(), expected) {
+			t.Fatal("destination wire differs", parameters, err)
+		}
+		request, failure, err := ReadRequest(t.Context(), bytes.NewReader(expected))
+		if err != nil || failure != "" || !bytes.Equal(request.Projection.Entries[0].Destinations[0].ConsumerParameters, []byte(parameters)) {
+			t.Fatal("destination literal refused", parameters, failure, err)
+		}
+		Dispose(&request)
 	}
 }

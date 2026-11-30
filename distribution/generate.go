@@ -118,14 +118,14 @@ func generate(root string, check bool) error {
 	if err != nil {
 		return err
 	}
-	outputs[filepath.Join(filepath.Dir(root), "enkv-core/tests/shared/records/module_sources_generated.go")] = failureSource
+	outputs[filepath.Join(root, "distribution/qualification/records/module_sources_generated.go")] = failureSource
 	nativeSource, err := format.Source([]byte(native.String()))
 	if err != nil {
 		return err
 	}
-	outputs[filepath.Join(filepath.Dir(root), "enkv-core/compositions/full/testsupport/nativeprocess/module_sources_generated_test.go")] = nativeSource
+	outputs[filepath.Join(root, "distribution/qualification/nativeprocess/module_sources_generated_test.go")] = nativeSource
 	outputs[filepath.Join(root, "go.work")] = []byte(workspace.String())
-	outputs[filepath.Join(filepath.Dir(root), "enkv-core/tests/shared/runner/module_sources_generated.go")] = source
+	outputs[filepath.Join(root, "distribution/qualification/runner/module_sources_generated.go")] = source
 	mappingRoot := filepath.Join(root, "distribution/go-import")
 	err = filepath.WalkDir(mappingRoot, func(filename string, entry fs.DirEntry, walkErr error) error {
 		if errors.Is(walkErr, os.ErrNotExist) && filename == mappingRoot {

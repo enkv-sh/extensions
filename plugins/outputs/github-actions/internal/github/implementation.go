@@ -206,7 +206,7 @@ func (i Implementation) InterpretTarget(ctx context.Context, r output.TargetRequ
 	return protocol.Target{ServiceContractID: profile.ServiceContractID, TargetContractID: profile.TargetContractID, CanonicalTarget: coordinate, ConsumerLocator: coordinate, TargetData: data, PayloadEncoding: r.PayloadEncoding, Capabilities: actions(i.scope), CreateValueBounds: protocol.PayloadBounds{Maximum: MaximumRawValueBytes}, WriteValueBounds: protocol.PayloadBounds{Maximum: MaximumRawValueBytes}}, nil
 }
 func (i Implementation) checkTarget(t protocol.Target) error {
-	if !t.Valid() || t.ServiceContractID != profile.ServiceContractID || t.TargetContractID != profile.TargetContractID || t.ConsumerLocator != t.CanonicalTarget || t.LocatorRequiresCreation || t.Capabilities & ^actions(i.scope) != 0 {
+	if !t.Valid() || len(t.WriteSettings) != 0 || len(t.ConsumerParameters) != 0 || t.WriteSemanticsID != "" || t.ServiceContractID != profile.ServiceContractID || t.TargetContractID != profile.TargetContractID || t.ConsumerLocator != t.CanonicalTarget || t.LocatorRequiresCreation || t.Capabilities & ^actions(i.scope) != 0 {
 		return profile.ErrProfile
 	}
 	var data struct {
@@ -361,4 +361,29 @@ func (i Implementation) SelectPolicyAction(ctx context.Context, r output.PolicyA
 		return 0, profile.ErrProfile
 	}
 	return profile.SelectPolicyAction(r.DomainID, r.PreviousPolicyDigest, policy)
+}
+
+// QualifyResourceContinuity independently decodes both retained resource
+// records without credentials, service requests or an ownership inference.
+func (i Implementation) QualifyResourceContinuity(ctx context.Context, request protocol.ResourceContinuityRequest) (output.ResourceContinuity, error) {
+	if ctx == nil || ctx.Err() != nil || !request.Valid() || request.ServiceContractID != profile.ServiceContractID {
+		return output.ResourceContinuity{}, profile.ErrProfile
+	}
+	old, err := i.resourceKey(request.Original)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	current, err := i.resourceKey(request.Current)
+	if err != nil {
+		return output.ResourceContinuity{}, err
+	}
+	return output.ResourceContinuity{OriginalResourceKey: old, CurrentResourceKey: current}, nil
+}
+
+func (i Implementation) resourceKey(record protocol.ResourceRecord) ([]byte, error) {
+	t := protocol.Target{ServiceContractID: profile.ServiceContractID, TargetContractID: record.TargetContractID, CanonicalTarget: record.CanonicalTarget, ConsumerLocator: record.ConsumerLocator, TargetData: record.TargetData, PayloadEncoding: record.PayloadEncoding, Capabilities: actions(i.scope), CreateValueBounds: protocol.PayloadBounds{Maximum: MaximumRawValueBytes}, WriteValueBounds: protocol.PayloadBounds{Maximum: MaximumRawValueBytes}}
+	if err := i.checkTarget(t); err != nil {
+		return nil, err
+	}
+	return []byte(t.CanonicalTarget), nil
 }

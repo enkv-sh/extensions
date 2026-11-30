@@ -64,7 +64,15 @@ func pluginFixture(t *testing.T, version string) (inventory, string, ed25519.Pri
 	if e != nil {
 		t.Fatal(e)
 	}
-	body = []byte(strings.Replace(string(body), "0.1.0", version, 1))
+	descriptor, e := artifact.DecodeDescriptor(body)
+	if e != nil {
+		t.Fatal(e)
+	}
+	descriptor.Version = version
+	body, e = artifact.EncodeDescriptor(descriptor)
+	if e != nil {
+		t.Fatal(e)
+	}
 	mustWrite(t, filepath.Join(source, p.Descriptor), body)
 	output := filepath.Join(t.TempDir(), "build")
 	t.Cleanup(func() {

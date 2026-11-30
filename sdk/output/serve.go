@@ -267,7 +267,14 @@ func ServePublic(ctx context.Context, e PublicEndpoints, implementation Implemen
 	var interpret protocol.InterpretRequest
 	var check protocol.ActionCheckRequest
 	var selection protocol.PolicyActionRequest
+	var continuity protocol.ResourceContinuityRequest
 	switch frame.Kind {
+	case protocol.KindResourceContinuityRequest:
+		continuity, err = protocol.DecodeResourceContinuityRequest(frame.Body)
+		if err != nil || continuity.DescriptorID != implementation.Identity().DescriptorID {
+			return protocol.ErrProtocol
+		}
+		deadline = continuity.DeadlineUnixMillis
 	case protocol.KindNormalizeRequest:
 		normalize, err = protocol.DecodeNormalizeRequest(frame.Body)
 		if err != nil {
@@ -309,6 +316,17 @@ func ServePublic(ctx context.Context, e PublicEndpoints, implementation Implemen
 	var kind uint8
 	var encoded []byte
 	switch frame.Kind {
+	case protocol.KindResourceContinuityRequest:
+		result := protocol.ResourceContinuityResult{Schema: 1, RequestDigest: digest}
+		if qualifier, ok := implementation.(ResourceContinuityImplementation); ok {
+			value, callErr := qualifier.QualifyResourceContinuity(callCtx, continuity)
+			candidate := protocol.ResourceContinuityResult{Schema: 1, RequestDigest: digest, Accepted: true, OriginalResourceKey: value.OriginalResourceKey, CurrentResourceKey: value.CurrentResourceKey}
+			if callErr == nil && protocol.ValidateResourceContinuityResponse(checkID, continuity, candidate) == nil {
+				result = candidate
+			}
+		}
+		kind = protocol.KindResourceContinuityResult
+		encoded, err = protocol.EncodeResourceContinuityResult(result)
 	case protocol.KindNormalizeRequest:
 		value, callErr := implementation.NormalizeDestination(callCtx, normalize.Settings)
 		result := protocol.NormalizeResult{Schema: 1, RequestDigest: digest}
@@ -365,4 +383,15 @@ func ServePublic(ctx context.Context, e PublicEndpoints, implementation Implemen
 		return callCtx.Err()
 	}
 	return protocol.WriteFrame(e.Result, protocol.Frame{Kind: kind, CorrelationID: checkID, Body: encoded})
+}
+
+// ResourceContinuity contains independent public interpretations of both records.
+type ResourceContinuity struct{ OriginalResourceKey, CurrentResourceKey []byte }
+
+// ResourceContinuityImplementation is the passive historical-resource seam.
+// Missing support refuses continuity; it never falls back to a display name.
+// The callback must retain no input aliases, discover no credentials, make no
+// service requests and join every input user before returning.
+type ResourceContinuityImplementation interface {
+	QualifyResourceContinuity(context.Context, protocol.ResourceContinuityRequest) (ResourceContinuity, error)
 }

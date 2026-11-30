@@ -181,6 +181,11 @@ func TestLocalOutputOwnsCanonicalSettingsAndPhysicalIdentity(t *testing.T) {
 		t.Fatal("target/reference derivation changed")
 	}
 	changedTarget := c.Target
+	changedTarget.WriteSettings = []byte(`{"unsupported":true}`)
+	if _, err := readTarget(changedTarget); err == nil {
+		t.Fatal("plugin accepted unsupported value type")
+	}
+	changedTarget = c.Target
 	changedTarget.WriteValueBounds.Maximum--
 	if !changedTarget.Valid() {
 		t.Fatal("changed bounds fixture violates the family contract")

@@ -1,0 +1,405 @@
+{
+  "module": "enkv.sh/core",
+  "dependencies": [
+    {
+      "path": "cel.dev/expr",
+      "version": "v0.23.0"
+    },
+    {
+      "path": "cloud.google.com/go/compute/metadata",
+      "version": "v0.6.0"
+    },
+    {
+      "path": "enkv.sh/compositions/generatorhost",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/compositions/internal/nativeprocess",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/compositions/observability",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/compositions/outputhost",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/crypto",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/plugins/generators/cloudflare-account-token",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/plugins/generators/local-random-secret",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/plugins/manifest-generators/generic-json",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/plugins/outputs/aws-secrets-manager",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/plugins/outputs/github-actions",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/providers/aws",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/artifact",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/examples/ini-reference-manifest",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/generator",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/manifest-generator",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/output",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/protocols/generator",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/protocols/manifest-generator",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/sdk/protocols/output",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "enkv.sh/telemetry",
+      "version": "v0.1.3"
+    },
+    {
+      "path": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+      "version": "v1.27.0"
+    },
+    {
+      "path": "github.com/antihax/optional",
+      "version": "v1.0.0"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2",
+      "version": "v1.39.0"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+      "version": "v1.7.1"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/config",
+      "version": "v1.31.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/credentials",
+      "version": "v1.18.11"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+      "version": "v1.18.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "version": "v1.4.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "version": "v2.7.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/ini",
+      "version": "v1.8.3"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/v4a",
+      "version": "v1.4.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+      "version": "v1.13.1"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+      "version": "v1.8.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+      "version": "v1.13.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+      "version": "v1.19.7"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/kms",
+      "version": "v1.45.2"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/s3",
+      "version": "v1.88.0"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/sso",
+      "version": "v1.29.2"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+      "version": "v1.34.3"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "version": "v1.38.3"
+    },
+    {
+      "path": "github.com/aws/smithy-go",
+      "version": "v1.23.0"
+    },
+    {
+      "path": "github.com/cenkalti/backoff/v5",
+      "version": "v5.0.2"
+    },
+    {
+      "path": "github.com/cespare/xxhash/v2",
+      "version": "v2.3.0"
+    },
+    {
+      "path": "github.com/cncf/xds/go",
+      "version": "v0.0.0-20250326154945-ae57f3c0d45f"
+    },
+    {
+      "path": "github.com/davecgh/go-spew",
+      "version": "v1.1.1"
+    },
+    {
+      "path": "github.com/envoyproxy/go-control-plane",
+      "version": "v0.13.4"
+    },
+    {
+      "path": "github.com/envoyproxy/go-control-plane/envoy",
+      "version": "v1.32.4"
+    },
+    {
+      "path": "github.com/envoyproxy/go-control-plane/ratelimit",
+      "version": "v0.1.0"
+    },
+    {
+      "path": "github.com/envoyproxy/protoc-gen-validate",
+      "version": "v1.2.1"
+    },
+    {
+      "path": "github.com/go-jose/go-jose/v4",
+      "version": "v4.0.5"
+    },
+    {
+      "path": "github.com/go-logr/logr",
+      "version": "v1.4.2"
+    },
+    {
+      "path": "github.com/go-logr/stdr",
+      "version": "v1.2.2"
+    },
+    {
+      "path": "github.com/golang/glog",
+      "version": "v1.2.4"
+    },
+    {
+      "path": "github.com/golang/protobuf",
+      "version": "v1.5.4"
+    },
+    {
+      "path": "github.com/google/go-cmp",
+      "version": "v0.7.0"
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0"
+    },
+    {
+      "path": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "version": "v2.27.1"
+    },
+    {
+      "path": "github.com/kr/pretty",
+      "version": "v0.3.1"
+    },
+    {
+      "path": "github.com/kr/text",
+      "version": "v0.2.0"
+    },
+    {
+      "path": "github.com/planetscale/vtprotobuf",
+      "version": "v0.6.1-0.20240319094008-0393e58bdf10"
+    },
+    {
+      "path": "github.com/pmezard/go-difflib",
+      "version": "v1.0.0"
+    },
+    {
+      "path": "github.com/rogpeppe/fastuuid",
+      "version": "v1.2.0"
+    },
+    {
+      "path": "github.com/rogpeppe/go-internal",
+      "version": "v1.13.1"
+    },
+    {
+      "path": "github.com/spiffe/go-spiffe/v2",
+      "version": "v2.5.0"
+    },
+    {
+      "path": "github.com/stretchr/testify",
+      "version": "v1.10.0"
+    },
+    {
+      "path": "github.com/zeebo/errs",
+      "version": "v1.4.0"
+    },
+    {
+      "path": "go.opentelemetry.io/auto/sdk",
+      "version": "v1.1.0"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/detectors/gcp",
+      "version": "v1.35.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "v0.12.1"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/log",
+      "version": "v0.12.1"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/metric",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk/log",
+      "version": "v0.12.1"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk/log/logtest",
+      "version": "v0.0.0-20250521073539-a85ae98dcedc"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk/metric",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/trace",
+      "version": "v1.36.0"
+    },
+    {
+      "path": "go.opentelemetry.io/proto/otlp",
+      "version": "v1.6.0"
+    },
+    {
+      "path": "go.uber.org/goleak",
+      "version": "v1.3.0"
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.38.0"
+    },
+    {
+      "path": "golang.org/x/mod",
+      "version": "v0.25.0"
+    },
+    {
+      "path": "golang.org/x/net",
+      "version": "v0.40.0"
+    },
+    {
+      "path": "golang.org/x/oauth2",
+      "version": "v0.30.0"
+    },
+    {
+      "path": "golang.org/x/sync",
+      "version": "v0.15.0"
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.33.0"
+    },
+    {
+      "path": "golang.org/x/term",
+      "version": "v0.32.0"
+    },
+    {
+      "path": "golang.org/x/text",
+      "version": "v0.26.0"
+    },
+    {
+      "path": "golang.org/x/tools",
+      "version": "v0.33.0"
+    },
+    {
+      "path": "golang.org/x/xerrors",
+      "version": "v0.0.0-20191204190536-9bdfabe68543"
+    },
+    {
+      "path": "google.golang.org/genproto/googleapis/api",
+      "version": "v0.0.0-20250603155806-513f23925822"
+    },
+    {
+      "path": "google.golang.org/genproto/googleapis/rpc",
+      "version": "v0.0.0-20250603155806-513f23925822"
+    },
+    {
+      "path": "google.golang.org/grpc",
+      "version": "v1.73.0"
+    },
+    {
+      "path": "google.golang.org/protobuf",
+      "version": "v1.36.6"
+    },
+    {
+      "path": "gopkg.in/check.v1",
+      "version": "v1.0.0-20201130134442-10cb98267c6c"
+    },
+    {
+      "path": "gopkg.in/yaml.v3",
+      "version": "v3.0.1"
+    }
+  ]
+}

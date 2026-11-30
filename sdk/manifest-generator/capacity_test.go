@@ -45,7 +45,7 @@ func TestManifestCopyAllocationBounds(t *testing.T) {
 
 // full_only: false
 func TestProjectionWorkspaceCapacity(t *testing.T) {
-	if unsafe.Sizeof(manifest.Projection{}) != 312 || unsafe.Sizeof(manifest.Entry{}) != 104 || unsafe.Sizeof(manifest.Destination{}) != 248 || unsafe.Sizeof(manifest.Header{}) != 248 || unsafe.Sizeof(manifest.DestinationMetadata{}) != 200 {
+	if unsafe.Sizeof(manifest.Projection{}) != 312 || unsafe.Sizeof(manifest.Entry{}) != 104 || unsafe.Sizeof(manifest.Destination{}) != 272 || unsafe.Sizeof(manifest.Header{}) != 248 || unsafe.Sizeof(manifest.DestinationMetadata{}) != 200 {
 		t.Fatal("projection native layout", unsafe.Sizeof(manifest.Projection{}), unsafe.Sizeof(manifest.Entry{}), unsafe.Sizeof(manifest.Destination{}), unsafe.Sizeof(manifest.Header{}), unsafe.Sizeof(manifest.DestinationMetadata{}))
 	}
 	if manifest.PlainWindowBytes != 49152 || manifest.MaxArtifactBytes != 246313668 || manifest.MaxSettingsBytes != 16384 || manifest.MaxOutputBytes != 37748736 {
@@ -93,7 +93,7 @@ func maximumProjection() *manifest.Projection {
 			entry.Destinations[j] = manifest.Destination{
 				DestinationID: fmt.Sprintf("d%d", j) + strings.Repeat("d", 254), ServiceContractID: service,
 				ConsumerLocator: fmt.Sprintf("local:%04d", target) + strings.Repeat("l", 1014), TargetContractID: strings.Repeat("T", 256),
-				CanonicalTarget: fmt.Sprintf("target-%04d", target) + strings.Repeat("t", 1013), TargetData: bytes.Repeat([]byte{0x5a}, 4096),
+				CanonicalTarget: fmt.Sprintf("target-%04d", target) + strings.Repeat("t", 1013), TargetData: bytes.Repeat([]byte{0x5a}, 4085), ConsumerParameters: []byte(`{"x":1}`),
 				PolicyContractID: strings.Repeat("P", 256), PolicyData: bytes.Repeat([]byte{0x7f}, 29696), PolicyDigest: capacityID(700),
 				BindingIncarnationID: capacityID(uint16(600 + j)), EntryIncarnationID: entry.EntryIncarnationID, PayloadEncoding: manifest.EncodingRaw, PolicyPresent: true,
 			}
@@ -114,7 +114,7 @@ func TestProjectionJointAggregateCapacityAndFirstExcess(t *testing.T) {
 		raw += len(e.PlainValue)
 		for _, d := range e.Destinations {
 			targets++
-			output += len(d.DestinationID) + len(d.ServiceContractID) + len(d.ConsumerLocator) + len(d.TargetContractID) + len(d.CanonicalTarget) + len(d.TargetData) + len(d.PolicyContractID) + len(d.PolicyData)
+			output += len(d.DestinationID) + len(d.ServiceContractID) + len(d.ConsumerLocator) + len(d.TargetContractID) + len(d.CanonicalTarget) + len(d.TargetData) + len(d.PolicyContractID) + len(d.PolicyData) + 4 + len(d.ConsumerParameters)
 		}
 	}
 	if len(p.Entries) != 512 || targets != 1024 || raw != 8388608 || output != 37748736 {
@@ -130,10 +130,10 @@ func TestProjectionJointAggregateCapacityAndFirstExcess(t *testing.T) {
 			t.Fatal(err)
 		}
 		// 8 MiB raw + 36 MiB variable destination bytes + 512*297 entry
-		// framing + 1,024*130 destination framing + 17,423 header bytes.
+		// framing + 1,024*131 destination framing + 17,423 header bytes.
 		// The fixed projection-schema text has 30 bytes rather than its 256-byte
 		// conservative header allowance, making this 226 below the wire ceiling.
-		if encoded.Len() != 46439951 {
+		if encoded.Len() != 46440975 {
 			t.Fatal("independent complete wire length changed", encoded.Len())
 		}
 		decoded, f, err := protocol.ReadRequest(t.Context(), bytes.NewReader(encoded.Bytes()))

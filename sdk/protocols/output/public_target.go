@@ -1,7 +1,9 @@
 package output
 
 import (
+	"bytes"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
 	"unicode/utf8"
 )
@@ -11,6 +13,8 @@ const (
 	MaximumSettingsBytes = 65536
 	// MaximumTargetDataBytes bounds opaque public target data in bytes.
 	MaximumTargetDataBytes = 4096
+	// MaximumPublicParameterBytes bounds each present write or consumer object.
+	MaximumPublicParameterBytes = 2048
 	// EncodingRaw selects raw value bytes.
 	EncodingRaw uint8 = 1
 	// EncodingBase64 selects base64-encoded value bytes.
@@ -90,6 +94,8 @@ func (v Destination) Valid() bool {
 
 // Target is a self-contained public interpretation of one entry at one service.
 // Contract strings name plugin-owned semantics; TargetData is opaque public data.
+// WriteSettings and ConsumerParameters are separate canonical public objects.
+// WriteSemanticsID overrides the target contract only after qualified continuity.
 // LocatorRequiresCreation means ConsumerLocator is empty until acknowledgement.
 // CreateValueBounds and WriteValueBounds are inclusive encoded-byte intervals;
 // absent actions require zero intervals. A declared 0..0 value interval allows
@@ -100,6 +106,8 @@ type Target struct {
 	CanonicalTarget, ConsumerLocator    string
 	TargetData                          []byte
 	PayloadEncoding                     uint8
+	WriteSettings, ConsumerParameters   []byte
+	WriteSemanticsID                    string
 	LocatorRequiresCreation             bool
 	Capabilities                        ActionCapabilities
 	CreateValueBounds, WriteValueBounds PayloadBounds
@@ -111,7 +119,7 @@ type Target struct {
 func (v Target) Valid() bool {
 	return validText(v.ServiceContractID, MaximumIdentifierBytes) && validText(v.TargetContractID, MaximumIdentifierBytes) &&
 		validText(v.CanonicalTarget, MaximumCoordinateBytes) && len(v.ConsumerLocator) <= MaximumCoordinateBytes && utf8.ValidString(v.ConsumerLocator) &&
-		(v.LocatorRequiresCreation == (v.ConsumerLocator == "")) && len(v.TargetData) <= MaximumTargetDataBytes &&
+		(v.LocatorRequiresCreation == (v.ConsumerLocator == "")) && v.ValidPublicSections() &&
 		(v.PayloadEncoding == EncodingRaw || v.PayloadEncoding == EncodingBase64) && v.Capabilities.Valid() &&
 		v.CreateValueBounds.validRange() && v.WriteValueBounds.validRange() &&
 		(v.Capabilities.Has(ActionCreateWithValue) || v.CreateValueBounds == (PayloadBounds{})) &&
@@ -147,10 +155,25 @@ func encodeTarget(b []byte, v Target) []byte {
 	}
 	b = appendBlob(b, v.TargetData)
 	b = append(b, v.PayloadEncoding, byte(v.Capabilities))
-	if v.LocatorRequiresCreation {
-		b = append(b, 1)
-	} else {
-		b = append(b, 0)
+	var mask uint8
+	if len(v.WriteSettings) != 0 {
+		mask |= 1
+	}
+	if len(v.ConsumerParameters) != 0 {
+		mask |= 2
+	}
+	if v.WriteSemanticsID != "" {
+		mask |= 4
+	}
+	b = append(b, mask)
+	if mask&1 != 0 {
+		b = appendBlob(b, v.WriteSettings)
+	}
+	if mask&2 != 0 {
+		b = appendBlob(b, v.ConsumerParameters)
+	}
+	if mask&4 != 0 {
+		b = appendBlob(b, []byte(v.WriteSemanticsID))
 	}
 	b = binary.BigEndian.AppendUint32(b, v.CreateValueBounds.Minimum)
 	b = binary.BigEndian.AppendUint32(b, v.CreateValueBounds.Maximum)
@@ -160,11 +183,29 @@ func encodeTarget(b []byte, v Target) []byte {
 func decodeTarget(r *reader) Target {
 	v := Target{ServiceContractID: string(r.blob(MaximumIdentifierBytes)), TargetContractID: string(r.blob(MaximumIdentifierBytes)),
 		CanonicalTarget: string(r.blob(MaximumCoordinateBytes)), ConsumerLocator: string(r.blob(MaximumCoordinateBytes)), TargetData: r.blob(MaximumTargetDataBytes), PayloadEncoding: r.u8(), Capabilities: ActionCapabilities(r.u8())}
-	flag := r.u8()
-	if flag > 1 {
+	mask := r.u8()
+	if mask & ^uint8(7) != 0 {
 		r.err = ErrProtocol
 	}
-	v.LocatorRequiresCreation = flag == 1
+	if mask&1 != 0 {
+		v.WriteSettings = r.blob(MaximumPublicParameterBytes)
+		if len(v.WriteSettings) == 0 {
+			r.err = ErrProtocol
+		}
+	}
+	if mask&2 != 0 {
+		v.ConsumerParameters = r.blob(MaximumPublicParameterBytes)
+		if len(v.ConsumerParameters) == 0 {
+			r.err = ErrProtocol
+		}
+	}
+	if mask&4 != 0 {
+		v.WriteSemanticsID = string(r.blob(MaximumIdentifierBytes))
+		if v.WriteSemanticsID == "" {
+			r.err = ErrProtocol
+		}
+	}
+	v.LocatorRequiresCreation = v.ConsumerLocator == ""
 	v.CreateValueBounds = PayloadBounds{Minimum: r.u32(), Maximum: r.u32()}
 	v.WriteValueBounds = PayloadBounds{Minimum: r.u32(), Maximum: r.u32()}
 	return v
@@ -216,4 +257,35 @@ func DecodeTarget(b []byte) (Target, error) {
 		return Target{}, ErrProtocol
 	}
 	return v, nil
+}
+
+// ValidPublicParameters checks the common compact, nonempty object envelope.
+// Absence is the unique empty form; member semantics and spelling are plugin-owned.
+func ValidPublicParameters(body []byte) bool {
+	if len(body) == 0 {
+		return true
+	}
+	if len(body) > MaximumPublicParameterBytes || body[0] != '{' || !ValidCanonicalSettings(body) {
+		return false
+	}
+	var compact bytes.Buffer
+	if json.Compact(&compact, body) != nil || !bytes.Equal(compact.Bytes(), body) {
+		return false
+	}
+	return len(body) > 2
+}
+
+// ValidPublicSections checks individual envelopes and the shared target-data budget.
+func (v Target) ValidPublicSections() bool {
+	if len(v.TargetData) > MaximumTargetDataBytes || !ValidPublicParameters(v.WriteSettings) || !ValidPublicParameters(v.ConsumerParameters) ||
+		v.WriteSemanticsID != "" && (!validText(v.WriteSemanticsID, MaximumIdentifierBytes) || v.WriteSemanticsID == v.TargetContractID) {
+		return false
+	}
+	total := len(v.TargetData)
+	for _, b := range [][]byte{v.WriteSettings, v.ConsumerParameters, []byte(v.WriteSemanticsID)} {
+		if len(b) > 0 {
+			total += 4 + len(b)
+		}
+	}
+	return total <= MaximumTargetDataBytes
 }

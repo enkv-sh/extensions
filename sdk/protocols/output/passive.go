@@ -263,7 +263,7 @@ func emptyDestination(v Destination) bool {
 	return v.ConfigContractID == "" && v.ServiceContractID == "" && len(v.CanonicalSettings) == 0 && !v.Policy.Present() && len(v.Policy.Data) == 0 && v.Capabilities == 0
 }
 func emptyTarget(v Target) bool {
-	return v.ServiceContractID == "" && v.TargetContractID == "" && v.CanonicalTarget == "" && v.ConsumerLocator == "" && len(v.TargetData) == 0 && v.PayloadEncoding == 0 && !v.LocatorRequiresCreation && v.Capabilities == 0 && v.CreateValueBounds == (PayloadBounds{}) && v.WriteValueBounds == (PayloadBounds{})
+	return v.ServiceContractID == "" && v.TargetContractID == "" && v.CanonicalTarget == "" && v.ConsumerLocator == "" && len(v.TargetData) == 0 && v.PayloadEncoding == 0 && len(v.WriteSettings) == 0 && len(v.ConsumerParameters) == 0 && v.WriteSemanticsID == "" && !v.LocatorRequiresCreation && v.Capabilities == 0 && v.CreateValueBounds == (PayloadBounds{}) && v.WriteValueBounds == (PayloadBounds{})
 }
 func resultHeader(schema uint16, digest ID, accepted bool) []byte {
 	b := binary.BigEndian.AppendUint16(nil, schema)
@@ -283,7 +283,7 @@ func readResultHeader(r *reader) (uint16, ID, bool) {
 
 // PublicRequestDigest binds exact captured bytes and the fresh check correlation.
 func PublicRequestDigest(checkID ID, kind uint8, request, policy []byte) (ID, error) {
-	if checkID.IsZero() || (kind != KindNormalizeRequest && kind != KindCanonicalRequest && kind != KindInterpretRequest && kind != KindActionCheckRequest && kind != KindPolicyActionRequest) || len(request) > MaximumPublicRequestBytes || len(policy) > MaximumPolicyBytes {
+	if checkID.IsZero() || (kind != KindNormalizeRequest && kind != KindCanonicalRequest && kind != KindInterpretRequest && kind != KindActionCheckRequest && kind != KindPolicyActionRequest && kind != KindResourceContinuityRequest) || len(request) > MaximumPublicRequestBytes || len(policy) > MaximumPolicyBytes {
 		return ID{}, ErrProtocol
 	}
 	b := append([]byte("ENKV/OUTPUT/PUBLIC-REQUEST/v1\x00"), checkID[:]...)

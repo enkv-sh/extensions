@@ -19,7 +19,7 @@ func TestArtifactCredentialRecipeIdentities(t *testing.T) {
 		t.Fatal(err)
 	}
 	id, err := d.Identity()
-	if err != nil || id.String() != "944789df3799712ecdcf7189e4c250bedcd90ca6ffd313f819f88bd02547030b" {
+	if err != nil || id.String() != "d2860f5da712dd69bcecbe7ec4426540e1c59b446dae2877109a3bebd56a23d3" {
 		t.Fatal("independent exact descriptor identity", id, err)
 	}
 	route, err := credentialroute.Decode(d.Output.CredentialRoute)

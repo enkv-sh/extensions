@@ -49,7 +49,7 @@ func nilArgument(value any) bool {
 }
 
 // Main owns and closes the descriptors assigned to the selected native mode.
-// It accepts output-wire-v6 or output-public-v3, an empty environment, null
+// It accepts output-wire-v8 or output-public-v4, an empty environment, null
 // standard streams and the supported native tuples. It writes no diagnostics.
 // In effect mode it installs admitted declared environment inputs before Prepare
 // and removes them after Prepared.Close, or on preparation refusal. Passive mode
@@ -61,8 +61,8 @@ func Main(implementation Implementation) (status int) {
 	}
 	passive := false
 	switch os.Args[1] {
-	case "output-wire-v6":
-	case "output-public-v3":
+	case "output-wire-v8":
+	case "output-public-v4":
 		passive = true
 	default:
 		return 2

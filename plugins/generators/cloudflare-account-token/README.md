@@ -101,7 +101,7 @@ attempt = sys.argv[1]
 if not re.fullmatch(r"[0-9a-f]{64}", attempt) or attempt == "0" * 64:
     sys.exit("Expected the 64 lowercase hex digits of a nonzero CREATE Attempt ID")
 marker = hashlib.sha256(b"ENKV/Cloudflare/audit-marker/v1\0" + bytes.fromhex(attempt))
-print("enkv-generator-cloudflare/0.1.0 audit/" + marker.hexdigest())
+print("enkv-generator-cloudflare/0.1.3 audit/" + marker.hexdigest())
 PYTHON
 ```
 

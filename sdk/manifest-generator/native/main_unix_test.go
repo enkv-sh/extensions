@@ -21,7 +21,7 @@ import (
 // full_only: false
 func TestNativeMainShapeAndDescriptorOwnership(t *testing.T) {
 	for _, condition := range []string{
-		"complete", "arguments", "missing argument", "mode", "environment", "nil renderer", "nil settings validator",
+		"complete", "arguments", "missing argument", "mode", "future mode", "environment", "nil renderer", "nil settings validator",
 		"request direction", "artifact direction", "status direction",
 		"request type", "artifact type", "status type",
 		"stdin", "stdout", "stderr", "non-null character",
@@ -111,7 +111,7 @@ func TestNativeMainShapeAndDescriptorOwnership(t *testing.T) {
 				return
 			}
 			// The status is magic, success tag zero, and the u64 artifact length.
-			wantStatus := append([]byte("ENKV/MANIFEST/v2\x00"), append(append([]byte{8}, make([]byte, 31)...), 0, 0, 0, 0, 0, 0, 0, 0, 2)...)
+			wantStatus := append([]byte("ENKV/MANIFEST/v4\x00"), append(append([]byte{8}, make([]byte, 31)...), 0, 0, 0, 0, 0, 0, 0, 0, 2)...)
 			if !bytes.Equal(status, wantStatus) || !bytes.Equal(artifact, []byte("{}")) {
 				t.Fatalf("exchange differs: status=%x artifact=%q", status, artifact)
 			}
@@ -121,13 +121,13 @@ func TestNativeMainShapeAndDescriptorOwnership(t *testing.T) {
 
 // This literal follows the specified field order and does not use the codec.
 func nativeMainRequestLiteral() []byte {
-	b := []byte("ENKV/MANIFEST/v2\x00")
+	b := []byte("ENKV/MANIFEST/v4\x00")
 	b = append(b, 2)
 	for _, first := range []byte{8, 9} {
 		b = append(b, first)
 		b = append(b, make([]byte, 31)...)
 	}
-	for _, text := range []string{"ENKV/CONSUMPTION-PROJECTION/v1", "private/ini/v1", "private/ini-settings/v1", "{}"} {
+	for _, text := range []string{"ENKV/CONSUMPTION-PROJECTION/v3", "private/ini/v1", "private/ini-settings/v1", "{}"} {
 		b = binary.BigEndian.AppendUint32(b, uint32(len(text)))
 		b = append(b, text...)
 	}
@@ -174,7 +174,7 @@ func TestNativeMainHelper(t *testing.T) {
 		return
 	}
 	condition := os.Args[len(os.Args)-1]
-	os.Args = []string{os.Args[0], "manifest-wire-v2"}
+	os.Args = []string{os.Args[0], "manifest-wire-v4"}
 	os.Clearenv()
 	extra := -1
 	switch condition {
@@ -183,7 +183,9 @@ func TestNativeMainHelper(t *testing.T) {
 	case "missing argument":
 		os.Args = os.Args[:1]
 	case "mode":
-		os.Args[1] = "manifest-wire-v3"
+		os.Args[1] = "manifest-wire-v2"
+	case "future mode":
+		os.Args[1] = "manifest-wire-v5"
 	case "environment":
 		if os.Setenv("UNEXPECTED", "present") != nil {
 			os.Exit(90)

@@ -17,10 +17,10 @@ import (
 
 const (
 	// Version is the manifest wire version.
-	Version = 2
+	Version = 4
 	// Mode is the native manifest serving-mode string.
-	Mode  = "manifest-wire-v2"
-	magic = "ENKV/MANIFEST/v2\x00"
+	Mode  = "manifest-wire-v4"
+	magic = "ENKV/MANIFEST/v4\x00"
 	// OperationValidateSettings selects settings normalization or exact canonical validation.
 	OperationValidateSettings uint8 = 1
 	// OperationRender selects rendering of one complete public projection.
@@ -32,7 +32,7 @@ const (
 	// MaximumSettingsResponseBytes bounds the complete canonical-settings response encoding in bytes.
 	MaximumSettingsResponseBytes = 16420
 	// MaximumRequestBytes bounds the complete render request encoding in bytes.
-	MaximumRequestBytes = 46440177
+	MaximumRequestBytes = 46441201
 )
 
 // ErrWire identifies invalid outgoing structure or a refused wire exchange.
@@ -40,9 +40,9 @@ const (
 // inspect all return values rather than relying only on errors.Is(err, ErrWire).
 var ErrWire = errors.New("manifest exchange invalid")
 
-// ProtocolID returns the exact identity of manifest wire version 2.
+// ProtocolID returns the exact identity of manifest wire version 4.
 func ProtocolID() manifest.ID {
-	return manifest.ID(sha256.Sum256([]byte("ENKV/MANIFEST-PROTOCOL/v2\x00")))
+	return manifest.ID(sha256.Sum256([]byte("ENKV/MANIFEST-PROTOCOL/v4\x00")))
 }
 
 // Request contains nonzero correlation and pre-build descriptor identities.
@@ -326,6 +326,12 @@ func WriteRenderRequest(ctx context.Context, dst io.Writer, correlation, descrip
 			w.id(m.EntryIncarnationID)
 			w.id(m.PolicyDigest)
 			w.u8(m.PayloadEncoding)
+			if d.ConsumerParametersLength() == 0 {
+				w.u8(0)
+			} else {
+				w.u8(1)
+				w.copyBlob(d.ConsumerParametersLength(), d.CopyConsumerParameters)
+			}
 			if m.PolicyPresent {
 				w.u8(1)
 			} else {
@@ -547,6 +553,21 @@ func ReadRequest(ctx context.Context, src io.Reader) (result Request, failure ma
 					d.EntryIncarnationID = r.id()
 					d.PolicyDigest = r.id()
 					d.PayloadEncoding = r.u8()
+					parameters := r.u8()
+					if parameters > 1 {
+						r.refuse(manifest.InvalidInput)
+					}
+					if parameters == 1 {
+						if manifest.MaxOutputBytes-r.output < 4 {
+							r.refuse(manifest.LimitExceeded)
+						} else {
+							r.output += 4
+						}
+						d.ConsumerParameters = r.outputBlob(manifest.MaxConsumerParametersBytes)
+						if len(d.ConsumerParameters) == 0 {
+							r.refuse(manifest.InvalidInput)
+						}
+					}
 					tag := r.u8()
 					if tag > 1 {
 						r.refuse(manifest.InvalidInput)
@@ -714,6 +735,7 @@ func DisposeProjection(p *manifest.Projection) {
 		for j := range e.Destinations {
 			d := &e.Destinations[j]
 			clear(d.TargetData[:cap(d.TargetData)])
+			clear(d.ConsumerParameters[:cap(d.ConsumerParameters)])
 			clear(d.PolicyData[:cap(d.PolicyData)])
 		}
 		clear(e.Destinations[:cap(e.Destinations)])

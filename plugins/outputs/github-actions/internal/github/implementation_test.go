@@ -66,6 +66,11 @@ func TestGitHubRetainedDeletionTargetIsSelfContained(t *testing.T) {
 		if err != nil || bounds != (protocol.PayloadBounds{}) {
 			t.Fatal("retained delete requires old settings or payload", err)
 		}
+		c.Target.WriteSettings = []byte(`{"unsupported":true}`)
+		if _, err := i.CheckAction(t.Context(), actionForTest(c.ActionCheck()), protocol.Policy{}); err == nil {
+			t.Fatal("unsupported value type accepted")
+		}
+		c.Target.WriteSettings = nil
 		c.Target.TargetData = targetDataForTest(scope, c.Target.CanonicalTarget+"_OTHER")
 		if _, err := i.CheckAction(t.Context(), actionForTest(c.ActionCheck()), protocol.Policy{}); err == nil {
 			t.Fatal("target data substitution accepted")

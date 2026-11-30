@@ -1,6 +1,6 @@
 # Manifest protocol
 
-This Apache-2.0 module defines `manifest-wire-v2` on request/artifact/status
+This Apache-2.0 module defines `manifest-wire-v4` on request/artifact/status
 descriptors 3/4/5. It carries public settings or one complete authorized public
 projection and inert bytes. It grants no Reader authority or provider capability.
 
@@ -29,7 +29,7 @@ and correspondence belong to the author. The native serving helper is
 `enkv.sh/sdk/manifest-generator/native`; the parent owns exact installed-byte
 admission, finite lifetime, cancellation and positive child/transport joins.
 
-The projection schema is `ENKV/CONSUMPTION-PROJECTION/v1`; it is separate from
+The projection schema is `ENKV/CONSUMPTION-PROJECTION/v3`; it is separate from
 the plugin's format contract. Public semantic contract strings are bounded to
 256 UTF-8 bytes. The request retains at most 512 included/excluded entries,
 1,024 destinations, 8 MiB of plain values and 36 MiB of public destination facts.

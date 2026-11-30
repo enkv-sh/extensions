@@ -29,15 +29,15 @@ func id(n byte) (id manifest.ID) {
 }
 func mixedProjection() *manifest.Projection {
 	service := "private/values/v1"
-	return &manifest.Projection{Schema: manifest.Schema, FormatContractID: formatContract, ConfigContractID: configContract, Settings: []byte(`{"section_prefix":"app"}`), Selection: manifest.Selection{TargetMode: manifest.ExactRecipient, EntryMode: manifest.ExactNames}, ServiceFilter: &service, Observation: manifest.Observation{DomainID: id(1), HEADRevisionID: id(2), SnapshotID: id(3)}, TargetRecipientID: id(4), Entries: []manifest.Entry{{Name: "greeting", EntryIncarnationID: id(5), Kind: manifest.Plain, PlainValue: []byte{0, 255, 10}}, {Name: "password", EntryIncarnationID: id(6), Kind: manifest.Secret, Destinations: []manifest.Destination{{DestinationID: "primary", ServiceContractID: service, ConsumerLocator: "http://127.0.0.1/values/password", TargetContractID: "private/key/v1", CanonicalTarget: "dev/password", TargetData: []byte{0, 1}, PolicyContractID: "private/access/v1", PolicyData: []byte{0xfe, 0}, BindingIncarnationID: id(7), EntryIncarnationID: id(6), PolicyDigest: id(8), PayloadEncoding: manifest.EncodingBase64, PolicyPresent: true}}}}, ExcludedEntries: []manifest.ExcludedEntry{{Name: "unused", EntryIncarnationID: id(9), Reason: manifest.NoMatchingService}}, ResolvedEntries: []manifest.EntryIdentity{{Name: "greeting", EntryIncarnationID: id(5)}, {Name: "password", EntryIncarnationID: id(6)}, {Name: "unused", EntryIncarnationID: id(9)}}}
+	return &manifest.Projection{Schema: manifest.Schema, FormatContractID: formatContract, ConfigContractID: configContract, Settings: []byte(`{"section_prefix":"app"}`), Selection: manifest.Selection{TargetMode: manifest.ExactRecipient, EntryMode: manifest.ExactNames}, ServiceFilter: &service, Observation: manifest.Observation{DomainID: id(1), HEADRevisionID: id(2), SnapshotID: id(3)}, TargetRecipientID: id(4), Entries: []manifest.Entry{{Name: "greeting", EntryIncarnationID: id(5), Kind: manifest.Plain, PlainValue: []byte{0, 255, 10}}, {Name: "password", EntryIncarnationID: id(6), Kind: manifest.Secret, Destinations: []manifest.Destination{{DestinationID: "primary", ServiceContractID: service, ConsumerLocator: "http://127.0.0.1/values/password", TargetContractID: "private/key/v1", CanonicalTarget: "dev/password", TargetData: []byte{0, 1}, PolicyContractID: "private/access/v1", PolicyData: []byte{0xfe, 0}, BindingIncarnationID: id(7), EntryIncarnationID: id(6), PolicyDigest: id(8), PayloadEncoding: manifest.EncodingBase64, ConsumerParameters: []byte(`{"mode":255}`), PolicyPresent: true}}}}, ExcludedEntries: []manifest.ExcludedEntry{{Name: "unused", EntryIncarnationID: id(9), Reason: manifest.NoMatchingService}}, ResolvedEntries: []manifest.EntryIdentity{{Name: "greeting", EntryIncarnationID: id(5)}, {Name: "password", EntryIncarnationID: id(6)}, {Name: "unused", EntryIncarnationID: id(9)}}}
 }
 
 // Expected bytes are a literal derivation of every fixture field. IDs repeat
 // their fixed byte, and Base64 values below were derived from the listed bytes.
 func expectedMixed() []byte {
 	return []byte(`[app.manifest]
-format="example/ini-reference/v1"
-projection_schema="ENKV/CONSUMPTION-PROJECTION/v1"
+format="example/ini-reference/v3"
+projection_schema="ENKV/CONSUMPTION-PROJECTION/v3"
 config_contract="example/ini-reference-settings/v1"
 settings_base64="eyJzZWN0aW9uX3ByZWZpeCI6ImFwcCJ9"
 domain_id="` + strings.Repeat("01", 32) + `"
@@ -74,6 +74,7 @@ canonical_target_base64="ZGV2L3Bhc3N3b3Jk"
 consumer_locator_base64="aHR0cDovLzEyNy4wLjAuMS92YWx1ZXMvcGFzc3dvcmQ="
 target_data_base64="AAE="
 payload_encoding="base64"
+consumer_parameters_base64="eyJtb2RlIjoyNTV9"
 policy_present="true"
 policy_contract_base64="cHJpdmF0ZS9hY2Nlc3MvdjE="
 policy_digest="` + strings.Repeat("08", 32) + `"
@@ -102,7 +103,7 @@ func expectedConsumer(body []byte) error {
 	if err != nil {
 		return err
 	}
-	want := []consumer.Reference{{EntryName: "password", DestinationID: "primary", ServiceContract: "private/values/v1", Locator: "http://127.0.0.1/values/password"}}
+	want := []consumer.Reference{{EntryName: "password", DestinationID: "primary", ServiceContract: "private/values/v1", Locator: "http://127.0.0.1/values/password", TargetContract: "private/key/v1", ConsumerParameters: []byte(`{"mode":255}`)}}
 	if !reflect.DeepEqual(references, want) {
 		return errors.New("references differ")
 	}
@@ -156,6 +157,18 @@ func TestINIReferenceCompleteBytesAndConsumer(t *testing.T) {
 	if err := expectedConsumer(fixture.ExpectedArtifact); err != nil {
 		t.Fatal(err)
 	}
+	for _, value := range []string{"e30=", "bnVsbA==", "eA==", "not-base64"} {
+		t.Run("invalid-consumer-parameters-"+value, func(t *testing.T) {
+			damaged := strings.Replace(string(fixture.ExpectedArtifact), `consumer_parameters_base64="eyJtb2RlIjoyNTV9"`, `consumer_parameters_base64="`+value+`"`, 1)
+			document, err := consumer.Read(strings.NewReader(damaged))
+			if err != nil {
+				t.Fatal("valid INI syntax refused", err)
+			}
+			if _, err := document.References(); err == nil {
+				t.Fatal("invalid consumer parameters accepted")
+			}
+		})
+	}
 }
 
 // full_only: false
@@ -168,8 +181,8 @@ func TestINIReferenceEmptyAndExcludedPartitions(t *testing.T) {
 	// exact-name selection. The excluded case adds only its independently
 	// specified name, incarnation and no-output reason.
 	const header = `[app.manifest]
-format="example/ini-reference/v1"
-projection_schema="ENKV/CONSUMPTION-PROJECTION/v1"
+format="example/ini-reference/v3"
+projection_schema="ENKV/CONSUMPTION-PROJECTION/v3"
 config_contract="example/ini-reference-settings/v1"
 settings_base64="eyJzZWN0aW9uX3ByZWZpeCI6ImFwcCJ9"
 domain_id="0101010101010101010101010101010101010101010101010101010101010101"

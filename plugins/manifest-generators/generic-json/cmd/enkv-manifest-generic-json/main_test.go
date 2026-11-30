@@ -20,13 +20,13 @@ func commandRequestLiteral(t *testing.T) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	b := []byte("ENKV/MANIFEST/v2\x00")
+	b := []byte("ENKV/MANIFEST/v4\x00")
 	b = append(b, 2)
 	b = append(b, 0x55)
 	b = append(b, make([]byte, 31)...)
 	identity := implementation.Identity()
 	b = append(b, identity.DescriptorID[:]...)
-	for _, value := range []string{"ENKV/CONSUMPTION-PROJECTION/v1", plugin.FormatContractID, plugin.ConfigContractID, "{}"} {
+	for _, value := range []string{"ENKV/CONSUMPTION-PROJECTION/v3", plugin.FormatContractID, plugin.ConfigContractID, "{}"} {
 		b = binary.BigEndian.AppendUint32(b, uint32(len(value)))
 		b = append(b, value...)
 	}
@@ -118,8 +118,8 @@ func TestManifestCommandUsesNativeEntryAndRefusesInvalidShape(t *testing.T) {
 				return
 			}
 			expected := `{
-  "schema": "ENKV/CONSUMPTION-MANIFEST/v3",
-  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v3",
+  "schema": "ENKV/CONSUMPTION-MANIFEST/v5",
+  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v5",
   "config_contract_id": "ENKV/CONSUMPTION-MANIFEST-CONFIG/v1",
   "observation": {
     "domain_id": "0100000000000000000000000000000000000000000000000000000000000000",
@@ -137,7 +137,7 @@ func TestManifestCommandUsesNativeEntryAndRefusesInvalidShape(t *testing.T) {
   "evidence_limit": "authorized-input-and-exact-bytes"
 }
 `
-			want := []byte("ENKV/MANIFEST/v2\x00")
+			want := []byte("ENKV/MANIFEST/v4\x00")
 			want = append(want, 0x55)
 			want = append(want, make([]byte, 31)...)
 			want = append(want, 0)
@@ -155,7 +155,7 @@ func TestManifestCommandEntryHelper(t *testing.T) {
 		return
 	}
 	condition := os.Args[len(os.Args)-1]
-	os.Args = []string{os.Args[0], "manifest-wire-v2"}
+	os.Args = []string{os.Args[0], "manifest-wire-v4"}
 	os.Clearenv()
 	if condition == "argument" {
 		os.Args[1] = "unknown"

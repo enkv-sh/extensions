@@ -109,15 +109,24 @@ func TestAWSNameScopedQualificationBindsSnapshotAndRefusesFailure(t *testing.T) 
 
 // full_only: false
 func TestAWSOutputWireBodyCustodyOnResponseErrorAndCancellation(t *testing.T) {
-	for _, encoding := range []string{"raw", "base64"} {
+	for _, encoding := range []string{"raw", "base64", "string"} {
 		for _, outcome := range []string{"response", "error", "cancel"} {
 			t.Run(encoding+"/"+outcome, func(t *testing.T) {
 				payload, wirePayload := []byte{0, 1, 2, 255}, "AAEC/w=="
+				field := "SecretBinary"
 				if encoding == "base64" {
 					payload, wirePayload = []byte("AAEC/w=="), "QUFFQy93PT0="
 				}
 				command, policy := testCommand(t, payload)
 				command.Target.PayloadEncoding = testEncoding(encoding)
+				if encoding == "string" {
+					payload = []byte("private\n世界\"\\")
+					wirePayload, field = `private\u000a世界\"\\`, "SecretString"
+					command.PayloadLength = uint32(len(payload))
+					command.Target.PayloadEncoding = protocol.EncodingRaw
+					command.Target.WriteSettings = []byte(`{"value_type":"string"}`)
+					command.Target.ConsumerParameters = nil
+				}
 				ctx, cancel := context.WithCancel(context.Background())
 				defer cancel()
 				var owner io.ReadCloser
@@ -190,7 +199,7 @@ func TestAWSOutputWireBodyCustodyOnResponseErrorAndCancellation(t *testing.T) {
 				case <-time.After(time.Second):
 					t.Fatal("delayed transport reader did not settle")
 				}
-				want := `{"ClientRequestToken":"` + hex.EncodeToString(command.AttemptID[:]) + `","SecretBinary":"` + wirePayload + `","SecretId":"` + testARN + `","VersionStages":["AWSCURRENT"]}`
+				want := `{"ClientRequestToken":"` + hex.EncodeToString(command.AttemptID[:]) + `","` + field + `":"` + wirePayload + `","SecretId":"` + testARN + `","VersionStages":["AWSCURRENT"]}`
 				if readErr != nil || string(body) != want {
 					t.Fatalf("delayed body differs: read=%v bytes=%d", readErr, len(body))
 				}

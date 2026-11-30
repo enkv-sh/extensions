@@ -150,6 +150,15 @@ func TestGenericDestinationTargetAndResultMaximumWidths(t *testing.T) {
 	if err != nil || len(b) != 9895 {
 		t.Fatal("complete command bound", len(b), err)
 	}
+	c.Target.WriteSettings = []byte(`{"value_type":"string"}`)
+	c.Target.ConsumerParameters = []byte(`{"region":"us-east-1"}`)
+	c.Target.WriteSemanticsID = strings.Repeat("n", 256)
+	// 23+22+256 section bytes and three u32 lengths replace313 data bytes.
+	c.Target.TargetData = c.Target.TargetData[:3783]
+	b, err = EncodeCommand(c)
+	if err != nil || len(b) != 9895 {
+		t.Fatal("complete command grew beyond the shared variable area", len(b), err)
+	}
 	c.Target.TargetData = append(c.Target.TargetData, 1)
 	if _, err := EncodeCommand(c); err == nil {
 		t.Fatal("first excess target data accepted")

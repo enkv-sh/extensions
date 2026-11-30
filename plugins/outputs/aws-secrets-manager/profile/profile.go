@@ -26,7 +26,7 @@ const actions protocol.ActionCapabilities = protocol.CapabilityCreateEmpty | pro
 // It grants no authority or permission to execute them.
 func Actions() protocol.ActionCapabilities { return actions }
 
-func decodeObject(raw []byte, fields map[string]*string) error {
+func decodeObject(raw []byte, fields map[string]*string, optional string) error {
 	d := json.NewDecoder(bytes.NewReader(raw))
 	tok, err := d.Token()
 	if err != nil || tok != json.Delim('{') {
@@ -37,13 +37,27 @@ func decodeObject(raw []byte, fields map[string]*string) error {
 		tok, err = d.Token()
 		key, ok := tok.(string)
 		dst, known := fields[key]
-		if err != nil || !ok || !known || seen[key] || d.Decode(dst) != nil {
+		if err != nil || !ok || !known || seen[key] {
 			return ErrProfile
 		}
+		value, err := d.Token()
+		text, ok := value.(string)
+		if err != nil || !ok {
+			return ErrProfile
+		}
+		*dst = text
 		seen[key] = true
 	}
-	if tok, err = d.Token(); err != nil || tok != json.Delim('}') || d.Decode(new(any)) != io.EOF || len(seen) != len(fields) {
+	if tok, err = d.Token(); err != nil || tok != json.Delim('}') || d.Decode(new(any)) != io.EOF {
 		return ErrProfile
+	}
+	for key := range fields {
+		if seen[key] {
+			continue
+		}
+		if key != optional {
+			return ErrProfile
+		}
 	}
 	return nil
 }
@@ -53,6 +67,10 @@ func writeBounds(caps protocol.ActionCapabilities) protocol.PayloadBounds {
 	}
 	return protocol.PayloadBounds{Minimum: 1, Maximum: protocol.MaximumPayloadBytes}
 }
+
+// MaximumOwnedARNBytes includes the longest supported region, account, secret
+// name and the six-character service suffix.
+const MaximumOwnedARNBytes = len("arn:aws:secretsmanager:") + len("ap-southeast-7") + 1 + 12 + len(":secret:") + 512 + 7
 
 const awsNameChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/_+=.@-"
 
@@ -97,7 +115,7 @@ func parsePlannedSlot(slot string) (Target, error) {
 
 // ParseOwnedInstance validates a service-assigned ARN and preserves its planned slot.
 func ParseOwnedInstance(arn string) (Target, error) {
-	if len(arn) < 8 || len(arn) > protocol.MaximumCoordinateBytes || arn[len(arn)-7] != '-' {
+	if len(arn) < 8 || len(arn) > MaximumOwnedARNBytes || arn[len(arn)-7] != '-' {
 		return Target{}, ErrProfile
 	}
 	suffix := arn[len(arn)-6:]

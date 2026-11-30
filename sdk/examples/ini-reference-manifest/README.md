@@ -2,7 +2,8 @@
 
 This example implements a new INI format through the public manifest SDK. Its
 own code validates settings and encodes the complete authorized projection. It
-writes plain values as Base64, secret destination references and every excluded
+writes plain values as Base64, secret destination references with their public
+value type, and every excluded
 entry. It imports no official plugin or private ENKV package.
 
 The renderer fetches no secret and receives no provider credentials. The caller
@@ -21,7 +22,7 @@ selected Store. The resulting INI file is inert reference data.
 | `consumer/` | Read the format using the standard library, independently of ENKV and its SDKs. |
 
 The local plugin name is `workshop-ini`. Its format contract is
-`example/ini-reference/v1`; its settings contract is
+`example/ini-reference/v3`; its settings contract is
 `example/ini-reference-settings/v1`. None needs a host catalog entry.
 
 The `section_prefix` setting defaults to `enkv`. It starts with an ASCII letter
@@ -67,10 +68,10 @@ use (
 )
 
 replace (
-    enkv.sh/sdk/artifact v0.1.1 => ./sdk/artifact
-    enkv.sh/sdk/manifest-generator v0.1.1 => ./sdk/manifest-generator
-    enkv.sh/sdk/protocols/manifest-generator v0.1.1 => ./sdk/protocols/manifest-generator
-    enkv.sh/sdk/examples/ini-reference-manifest v0.1.1 => ./sdk/examples/ini-reference-manifest
+    enkv.sh/sdk/artifact v0.1.3 => ./sdk/artifact
+    enkv.sh/sdk/manifest-generator v0.1.3 => ./sdk/manifest-generator
+    enkv.sh/sdk/protocols/manifest-generator v0.1.3 => ./sdk/protocols/manifest-generator
+    enkv.sh/sdk/examples/ini-reference-manifest v0.1.3 => ./sdk/examples/ini-reference-manifest
 )
 ```
 

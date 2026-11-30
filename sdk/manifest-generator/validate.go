@@ -92,6 +92,9 @@ func Validate(ctx context.Context, p *Projection) Failure {
 				if len(d.TargetData) > MaxTargetDataBytes || len(d.PolicyData) > MaxPolicyBytes {
 					return LimitExceeded
 				}
+				if failure := ValidateConsumerParameters(d.ConsumerParameters); failure != "" {
+					return failure
+				}
 				if d.PayloadEncoding != EncodingRaw && d.PayloadEncoding != EncodingBase64 {
 					return InvalidInput
 				}
@@ -108,6 +111,9 @@ func Validate(ctx context.Context, p *Projection) Failure {
 					}
 				}
 				output += len(d.TargetData) + len(d.PolicyContractID) + len(d.PolicyData)
+				if len(d.ConsumerParameters) != 0 {
+					output += 4 + len(d.ConsumerParameters)
+				}
 				if output > MaxOutputBytes {
 					return LimitExceeded
 				}

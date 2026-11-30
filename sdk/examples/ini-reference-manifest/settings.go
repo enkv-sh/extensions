@@ -9,7 +9,7 @@ import (
 	manifest "enkv.sh/sdk/manifest-generator"
 )
 
-const formatContract = "example/ini-reference/v1"
+const formatContract = "example/ini-reference/v3"
 const configContract = "example/ini-reference-settings/v1"
 
 type settings struct {

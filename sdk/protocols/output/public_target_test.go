@@ -120,7 +120,7 @@ func TestPolicyCapabilityFactsUseExistingWireByte(t *testing.T) {
 func TestTargetValueBoundsIndependentBytes(t *testing.T) {
 	target := Target{ServiceContractID: "s", TargetContractID: "t", CanonicalTarget: "c", ConsumerLocator: "l", TargetData: []byte{0, 255}, PayloadEncoding: EncodingRaw,
 		Capabilities: (CapabilityCreateWithValue | CapabilityWriteValue), CreateValueBounds: PayloadBounds{Minimum: 1, Maximum: 32}, WriteValueBounds: PayloadBounds{Minimum: 3, Maximum: 65536}}
-	// Four one-byte blob32 strings, a two-byte blob32, encoding/action/locator
+	// Four one-byte blob32 strings, a two-byte blob32, encoding/action/mask
 	// bytes, then create minimum/maximum and write minimum/maximum as u32.
 	want, err := hex.DecodeString("000000017300000001740000000163000000016c0000000200ff01060000000001000000200000000300010000")
 	if err != nil {

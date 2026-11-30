@@ -13,9 +13,12 @@ import (
 // MaximumRawValueBytes bounds the prepared application bytes before the API
 // transport encoding. It is not a bound on the JSON request length.
 const (
-	MaximumRawValueBytes = 65536
-	maximumBodyBytes     = 96 << 10
-	maximumReplyBytes    = 4 << 10
+	MaximumRawValueBytes    = 65536
+	maximumPutEnvelopeBytes = len(`{"ClientRequestToken":"","SecretString":"","SecretId":"","VersionStages":["AWSCURRENT"]}`) + 64 + profile.MaximumOwnedARNBytes
+	maximumBodyBytes        = 6*MaximumRawValueBytes + maximumPutEnvelopeBytes
+	maximumCreateBodyBytes  = len(`{"ClientRequestToken":"","Name":""}`) + 64 + 512
+	maximumDeleteBodyBytes  = len(`{"RecoveryWindowInDays":7,"SecretId":""}`) + profile.MaximumOwnedARNBytes
+	maximumReplyBytes       = 4 << 10
 )
 
 func validateConsumer(command output.Preparation, policy protocol.Policy) (profile.Target, error) {

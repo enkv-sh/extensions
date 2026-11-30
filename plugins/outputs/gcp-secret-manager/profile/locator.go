@@ -57,7 +57,7 @@ func Derive(d protocol.Destination, name string, encoding uint8) (protocol.Targe
 // ParseTarget checks the complete canonical target and retained deletion data.
 // It does not contact the service; malformed or zero targets return ErrProfile.
 func ParseTarget(t protocol.Target) (string, string, error) {
-	if !t.Valid() || t.ServiceContractID != ServiceContractID || t.TargetContractID != TargetContractID || t.LocatorRequiresCreation || t.Capabilities & ^actions != 0 || t.CreateValueBounds != (protocol.PayloadBounds{}) || t.WriteValueBounds != writeBounds(t.Capabilities) {
+	if !t.Valid() || len(t.WriteSettings) != 0 || len(t.ConsumerParameters) != 0 || t.WriteSemanticsID != "" || t.ServiceContractID != ServiceContractID || t.TargetContractID != TargetContractID || t.LocatorRequiresCreation || t.Capabilities & ^actions != 0 || t.CreateValueBounds != (protocol.PayloadBounds{}) || t.WriteValueBounds != writeBounds(t.Capabilities) {
 		return "", "", ErrProfile
 	}
 	var data targetData
@@ -108,4 +108,15 @@ func ValidateDestination(d protocol.Destination) error {
 		return ErrProfile
 	}
 	return nil
+}
+
+// ResourceKey qualifies the canonical resource under this exact target contract.
+// Encoding changes do not change the resource key.
+func ResourceKey(record protocol.ResourceRecord) ([]byte, error) {
+	t := protocol.Target{ServiceContractID: ServiceContractID, TargetContractID: record.TargetContractID, CanonicalTarget: record.CanonicalTarget, ConsumerLocator: record.ConsumerLocator, TargetData: record.TargetData, PayloadEncoding: record.PayloadEncoding, LocatorRequiresCreation: false, Capabilities: actions, WriteValueBounds: writeBounds(actions)}
+	_, _, err := ParseTarget(t)
+	if err != nil {
+		return nil, err
+	}
+	return []byte(t.CanonicalTarget), nil
 }

@@ -104,7 +104,7 @@ func TestProductionCreateUserAgentBindsAttempt(t *testing.T) {
 		command.CreateAttemptID = provider.ID{byte(i + 1)}
 		facts, value, err := client.Execute(t.Context(), command, bearer)
 		if err != nil || value != nil || facts.Disposition != provider.DispositionUnknown || facts.TokenPresent != 0 ||
-			len(agents) != i+1 || agents[i] != "enkv-generator-cloudflare/0.1.0 audit/"+digest {
+			len(agents) != i+1 || agents[i] != "enkv-generator-cloudflare/0.1.3 audit/"+digest {
 			t.Errorf("CREATE %d did not send its exact marker once and retain an unknown outcome", i+1)
 		}
 	}
@@ -407,7 +407,7 @@ func TestDeleteUsesExplicitRetainedIntentDigest(t *testing.T) {
 		IntentDigest: provider.ID(intentDigest), Account: provider.ID(account), TargetPresent: 1, Target: provider.ID(target)}
 	response := []byte(fmt.Sprintf(`{"success":true,"errors":[],"messages":[],"result":{"id":"%s"}}`, target))
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.UserAgent() != "enkv-generator-cloudflare/0.1.0" || r.Method != http.MethodDelete || r.URL.Path != "/client/v4/accounts/0123456789abcdef0123456789abcdef/tokens/3456789abcdef0123456789abcdef012" || r.ContentLength > 0 || r.GetBody != nil {
+		if r.UserAgent() != "enkv-generator-cloudflare/0.1.3" || r.Method != http.MethodDelete || r.URL.Path != "/client/v4/accounts/0123456789abcdef0123456789abcdef/tokens/3456789abcdef0123456789abcdef012" || r.ContentLength > 0 || r.GetBody != nil {
 			t.Errorf("unexpected delete request: %+v", r)
 		}
 		_, _ = w.Write(response)

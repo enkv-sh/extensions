@@ -149,6 +149,8 @@ func CheckImplementation(ctx context.Context, serve Serve, impl output.Implement
 }
 func cloneFixture(f Fixture) Fixture {
 	f.Command.Target.TargetData = bytes.Clone(f.Command.Target.TargetData)
+	f.Command.Target.WriteSettings = bytes.Clone(f.Command.Target.WriteSettings)
+	f.Command.Target.ConsumerParameters = bytes.Clone(f.Command.Target.ConsumerParameters)
 	f.Policy.Data = bytes.Clone(f.Policy.Data)
 	f.Payload = bytes.Clone(f.Payload)
 	inputs := make([]credentialroute.Input, len(f.Inputs))

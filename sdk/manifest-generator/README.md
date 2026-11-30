@@ -98,3 +98,8 @@ for a public source workspace, tests, artifact capture and selection. See the
 [distribution guide](../../distribution/README.md) for shared source and
 exact-version build prerequisites and the
 [local installation guide](../../distribution/local-installation.md) for trust rules.
+
+A destination includes optional public `ConsumerParameters`, separate from opaque
+target and policy data. The SDK checks compact nonempty JSON objects within 2,048
+bytes. Views copy exact bytes. Absence is empty and renders as `{}`. The output
+plugin owns each member's meaning, defaults, ordering and numeric spelling.

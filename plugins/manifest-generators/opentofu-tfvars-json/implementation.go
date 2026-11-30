@@ -7,7 +7,7 @@ import (
 )
 
 // Schema identifies the exact artifact grammar.
-const Schema = "ENKV/OPENTOFU-TFVARS-MANIFEST/v2"
+const Schema = "ENKV/OPENTOFU-TFVARS-MANIFEST/v4"
 
 // FormatContractID identifies the format semantics and equals Schema.
 const FormatContractID = Schema

@@ -18,8 +18,8 @@ import (
 // Independent Python JSON/Base64 literals use indent=2, UTF-8 and a final LF.
 // Their SHA-256 values do not call the production codec.
 const mixedLiteral = `{
-  "schema": "ENKV/CONSUMPTION-MANIFEST/v3",
-  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v3",
+  "schema": "ENKV/CONSUMPTION-MANIFEST/v5",
+  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v5",
   "config_contract_id": "ENKV/CONSUMPTION-MANIFEST-CONFIG/v1",
   "observation": {
     "domain_id": "0101010101010101010101010101010101010101010101010101010101010101",
@@ -65,6 +65,7 @@ const mixedLiteral = `{
             "canonical_target": "account/key",
             "target_data_base64": "AP8=",
             "payload_encoding": "raw",
+            "consumer_parameters": {},
             "consumer_policy": null
           },
           {
@@ -77,6 +78,7 @@ const mixedLiteral = `{
             "canonical_target": "account/key",
             "target_data_base64": "AP8=",
             "payload_encoding": "raw",
+            "consumer_parameters": {},
             "consumer_policy": {
               "contract_id": "github-actions/organization-policy/v1",
               "data_base64": "AQf/",
@@ -92,8 +94,8 @@ const mixedLiteral = `{
 }
 `
 const excludedLiteral = `{
-  "schema": "ENKV/CONSUMPTION-MANIFEST/v3",
-  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v3",
+  "schema": "ENKV/CONSUMPTION-MANIFEST/v5",
+  "format_contract_id": "ENKV/CONSUMPTION-MANIFEST/v5",
   "config_contract_id": "ENKV/CONSUMPTION-MANIFEST-CONFIG/v1",
   "observation": {
     "domain_id": "0101010101010101010101010101010101010101010101010101010101010101",
@@ -152,7 +154,7 @@ func TestConsumptionManifestJSONExactMixedLiteral(t *testing.T) {
 	p, want := manifestJSONLiteralFixture()
 	body, f := encodeForTest(t.Context(), p)
 	digest := sha256.Sum256(body)
-	if f != "" || string(body) != want || len(body) != 2897 || len(body) != cap(body) || hex.EncodeToString(digest[:]) != "71d887369a867d58968f639f173334bd335690c881526e7d825d2639b01886a9" {
+	if f != "" || string(body) != want || len(body) != 2975 || len(body) != cap(body) || hex.EncodeToString(digest[:]) != "b16e5d522cdffdd99c909b1cf7bbe33d31b8b9de17d2f322f674f997bc4b79b5" {
 		t.Fatal("complete exact JSON", f, len(body))
 	}
 	var doc map[string]json.RawMessage
@@ -179,7 +181,7 @@ func TestConsumptionManifestJSONExactMixedLiteral(t *testing.T) {
 		t.Fatal("complete selection")
 	}
 	for i, d := range entries[2].Content.Destinations {
-		if len(d) != 10 {
+		if len(d) != 11 {
 			t.Fatal("destination grammar")
 		}
 		var locator string
@@ -348,7 +350,7 @@ func TestConsumptionManifestJSONExactExcludedPartition(t *testing.T) {
 	p.ResolvedEntries = []manifest.EntryIdentity{{Name: "", EntryIncarnationID: fixtureID(5)}}
 	body, f := encodeForTest(t.Context(), p)
 	digest := sha256.Sum256(body)
-	if f != "" || string(body) != excludedLiteral || len(body) != 927 || hex.EncodeToString(digest[:]) != "7c8d5dbf8a8fff54fd777024f2862d76907136a186f38428fe4d618f891d7a73" {
+	if f != "" || string(body) != excludedLiteral || len(body) != 927 || hex.EncodeToString(digest[:]) != "6e3ffacc1adca3d6bf09363081801ded73c241ebb20f8ebd171dbbd7bd0c8298" {
 		t.Fatal("independent excluded literal", f, len(body))
 	}
 }
@@ -413,5 +415,24 @@ func TestConsumptionManifestJSONBoundedCompletion(t *testing.T) {
 	got, f = encodeForTest(expired, m)
 	if got != nil || f != manifest.Expired {
 		t.Fatal("expired encoding", f)
+	}
+}
+
+// full_only: false
+func TestConsumptionManifestPreservesConsumerParameters(t *testing.T) {
+	for _, parameters := range []string{"", `{"mode":255}`, `{"locator":"nested","number":9007199254740993,"decimal":1.00}`} {
+		t.Run(parameters, func(t *testing.T) {
+			projection, literal := manifestJSONLiteralFixture()
+			projection.Entries[2].Destinations[0].ConsumerParameters = []byte(parameters)
+			expectedObject := parameters
+			if expectedObject == "" {
+				expectedObject = "{}"
+			}
+			expected := strings.Replace(literal, `"consumer_parameters": {}`, `"consumer_parameters": `+expectedObject, 1)
+			artifact, failure := encodeForTest(t.Context(), projection)
+			if failure != "" || string(artifact) != expected {
+				t.Fatal("consumer parameters changed", failure)
+			}
+		})
 	}
 }

@@ -20,24 +20,25 @@ import (
 // MaxRawSet and MaxOutputBytes bound aggregate plain and destination data;
 // PlainWindowBytes bounds each indexed copy, not a complete plain value.
 const (
-	Schema                      = "ENKV/CONSUMPTION-PROJECTION/v1"
-	EvidenceLimit               = "authorized-input-and-exact-bytes"
-	MaxArtifactBytes     uint64 = 246313668
-	MaxEntries                  = 512
-	MaxNameBytes                = 256
-	MaxContractBytes            = 256
-	MaxSettingsBytes            = 16384
-	MaxRawValue                 = 65536
-	MaxRawSet                   = 8 << 20
-	MaxDestinations             = 1024
-	MaxEntryDestinations        = 8
-	MaxTargetDataBytes          = 4096
-	MaxLocatorBytes             = 1024
-	MaxPolicyBytes              = 524546
-	MaxOutputBytes              = 36 << 20
-	PlainWindowBytes            = 49152
-	MaxQuotedTextBytes          = 2048
-	QuotedTokenBytes            = 12290
+	Schema                            = "ENKV/CONSUMPTION-PROJECTION/v3"
+	EvidenceLimit                     = "authorized-input-and-exact-bytes"
+	MaxArtifactBytes           uint64 = 246313668
+	MaxEntries                        = 512
+	MaxNameBytes                      = 256
+	MaxContractBytes                  = 256
+	MaxSettingsBytes                  = 16384
+	MaxRawValue                       = 65536
+	MaxRawSet                         = 8 << 20
+	MaxDestinations                   = 1024
+	MaxEntryDestinations              = 8
+	MaxTargetDataBytes                = 4096
+	MaxConsumerParametersBytes        = 2048
+	MaxLocatorBytes                   = 1024
+	MaxPolicyBytes                    = 524546
+	MaxOutputBytes                    = 36 << 20
+	PlainWindowBytes                  = 49152
+	MaxQuotedTextBytes                = 2048
+	QuotedTokenBytes                  = 12290
 )
 
 // ID is a 32-byte identity. Required identities must be nonzero.
@@ -106,7 +107,7 @@ type ExcludedEntry struct {
 // false, policy contract, bytes and digest must be empty or zero.
 type Destination struct {
 	DestinationID, ServiceContractID, ConsumerLocator, TargetContractID, CanonicalTarget string
-	TargetData                                                                           []byte
+	TargetData, ConsumerParameters                                                       []byte
 	PolicyContractID                                                                     string
 	PolicyData                                                                           []byte
 	BindingIncarnationID, EntryIncarnationID, PolicyDigest                               ID

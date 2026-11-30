@@ -1,4 +1,4 @@
-// Package genericjson renders the canonical v3 consumption manifest grammar.
+// Package genericjson renders the canonical v4 consumption manifest grammar.
 package genericjson
 
 import (

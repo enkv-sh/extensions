@@ -51,13 +51,13 @@ func TestPublicExecutionPreservesAWSContractsAndLocalRefusals(t *testing.T) {
 			}
 		})
 	}
-	expected, err := hex.DecodeString("f1c462b07394555dd7a2d602b48c678bb2b2f8901310cff5713a972fbc43d6c0")
+	expected, err := hex.DecodeString("98eb98328517ad26e1dbd7163ed2cb2738d17c7e4610e7b3198a51d8fb9019e4")
 	if err != nil {
 		t.Fatal(err)
 	}
 	var descriptorID protocol.ID
 	copy(descriptorID[:], expected)
-	if implementation.Identity() != (output.ImplementationIdentity{ProtocolID: sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v6\x00")), DescriptorID: descriptorID}) {
+	if implementation.Identity() != (output.ImplementationIdentity{ProtocolID: sha256.Sum256([]byte("ENKV/OUTPUT-WIRE/v8\x00")), DescriptorID: descriptorID}) {
 		t.Fatal("pre-build identity")
 	}
 	destination, err := implementation.NormalizeDestination(t.Context(), []byte(`{"account":"123456789012","region":"us-east-1"}`))

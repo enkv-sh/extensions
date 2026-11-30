@@ -274,3 +274,23 @@ func (d DestinationView) CopyPolicy(offset int, dst []byte) (int, Failure) {
 	}
 	return copyWindow(r.PolicyData, offset, dst)
 }
+
+// ConsumerParametersLength returns the canonical public parameter byte length.
+// Zero means the unique absent form or an invalid view.
+func (d DestinationView) ConsumerParametersLength() int {
+	r := d.row()
+	if r == nil {
+		return 0
+	}
+	return len(r.ConsumerParameters)
+}
+
+// CopyConsumerParameters copies canonical public JSON using the CopyPlain rules.
+// It preserves the exact encoded object, including number and member spellings.
+func (d DestinationView) CopyConsumerParameters(offset int, dst []byte) (int, Failure) {
+	r := d.row()
+	if r == nil {
+		return 0, InvalidInput
+	}
+	return copyWindow(r.ConsumerParameters, offset, dst)
+}

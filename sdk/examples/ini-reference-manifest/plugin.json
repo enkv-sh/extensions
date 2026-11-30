@@ -2,16 +2,16 @@
   "schema": 1,
   "name": "workshop-ini",
   "role": "manifest-generator",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "wire": {
     "kind": "wire",
-    "identity": "3bced56e82388bdde8755797e90db44366bf32a75a8f394b7ba1f949bfdc9355",
-    "version": 2
+    "identity": "caeaab56e2e24fb1f3351bc4cee4c6cb6067901895e48656864730e121da6cdf",
+    "version": 4
   },
   "generator": null,
   "output": null,
   "manifest": {
     "config_contract_id": "example/ini-reference-settings/v1",
-    "format_contract_id": "example/ini-reference/v1"
+    "format_contract_id": "example/ini-reference/v3"
   }
 }

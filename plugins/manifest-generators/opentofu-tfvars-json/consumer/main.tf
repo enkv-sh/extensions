@@ -38,6 +38,7 @@ variable "enkv" {
         canonical_target       = string
         target_data_base64     = string
         payload_encoding       = string
+        consumer_parameters    = any
         consumer_policy = object({
           contract_id = string
           data_base64 = string
@@ -55,8 +56,8 @@ variable "enkv" {
 
   validation {
     condition = (
-      var.enkv.schema == "ENKV/OPENTOFU-TFVARS-MANIFEST/v2" &&
-      var.enkv.format_contract_id == "ENKV/OPENTOFU-TFVARS-MANIFEST/v2" &&
+      var.enkv.schema == "ENKV/OPENTOFU-TFVARS-MANIFEST/v4" &&
+      var.enkv.format_contract_id == "ENKV/OPENTOFU-TFVARS-MANIFEST/v4" &&
       var.enkv.config_contract_id == "ENKV/OPENTOFU-TFVARS-CONFIG/v1"
     )
     error_message = "Expected an enkv OpenTofu reference manifest."
@@ -75,6 +76,11 @@ locals {
     destination.destination_id => destination
   }
   api_token_reference = local.api_token_destinations["primary"]
+  # Only the released AWS service/target pair gives absence its binary meaning.
+  api_token_value_type = try(local.api_token_reference.consumer_parameters.value_type, null) != null ? local.api_token_reference.consumer_parameters.value_type : (
+    local.api_token_reference.service_contract_id == "ENKV/OUTPUT/AWS-SECRETS-MANAGER/v1" &&
+    local.api_token_reference.target_contract_id == "ENKV/OUTPUT/AWS-SECRETS-MANAGER/TARGET/v1" ? "binary" : null
+  )
 }
 
 output "service_url" {
@@ -87,4 +93,8 @@ output "binary_base64" {
 
 output "api_token_reference" {
   value = local.api_token_reference
+}
+
+output "api_token_value_type" {
+  value = local.api_token_value_type
 }

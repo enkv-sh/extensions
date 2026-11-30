@@ -42,11 +42,11 @@ use (
 )
 
 replace (
-    enkv.sh/sdk/artifact v0.1.1 => ./sdk/artifact
-    enkv.sh/sdk/generator v0.1.1 => ./sdk/generator
-    enkv.sh/sdk/protocols/generator v0.1.1 => ./sdk/protocols/generator
-    enkv.sh/sdk/examples/testservice v0.1.0 => ./sdk/examples/testservice
-    enkv.sh/sdk/examples/local-token-generator v0.1.1 => ./sdk/examples/local-token-generator
+    enkv.sh/sdk/artifact v0.1.3 => ./sdk/artifact
+    enkv.sh/sdk/generator v0.1.3 => ./sdk/generator
+    enkv.sh/sdk/protocols/generator v0.1.3 => ./sdk/protocols/generator
+    enkv.sh/sdk/examples/testservice v0.1.3 => ./sdk/examples/testservice
+    enkv.sh/sdk/examples/local-token-generator v0.1.3 => ./sdk/examples/local-token-generator
 )
 ```
 
@@ -140,7 +140,7 @@ module's mapping as a fallback for another module. Keep the four fields of each
 module subdirectory field. See the [Go module reference](https://go.dev/ref/mod#vcs-find-repo).
 
 Version changes do not require mapping deployment. A release tag includes the
-inventory's `tag_prefix`: for example, `sdk/generator/v0.1.1`. Deployment and a
+inventory's `tag_prefix`: for example, `sdk/generator/v0.1.3`. Deployment and a
 fetch of the exact published revisions are separate operator checks.
 
 ## Source development
@@ -179,7 +179,7 @@ export GOWORK="$PWD/go.work"
 
 This route requires reachable exact module versions at the public source
 repositories and deployed Go mappings. Each module uses its directory prefix
-for tags, such as `sdk/artifact/v0.1.1`. A detached build needs each tag selected by its
+for tags, such as `sdk/artifact/v0.1.3`. A detached build needs each tag selected by its
 first-party module requirements.
 Use a detached main-module build directory with `GOWORK=off` and no filesystem
 replacements. A public source fetch needs no private Git credentials or
