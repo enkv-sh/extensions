@@ -1,7 +1,15 @@
 [
   {
+    "path": "/releases/artifacts/0844726f0985eb39fae2a30f770bfb9214764bd8a9b851f6ea3839f2886bb942/enkv-plugin-0844726f0985eb39fae2a30f770bfb9214764bd8a9b851f6ea3839f2886bb942.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-0844726f0985eb39fae2a30f770bfb9214764bd8a9b851f6ea3839f2886bb942.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/0a13bdc7c51a17cba9491a1f0e99fa7dda493552b6b913717b0d02099fdb9291/enkv-plugin-0a13bdc7c51a17cba9491a1f0e99fa7dda493552b6b913717b0d02099fdb9291.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-0a13bdc7c51a17cba9491a1f0e99fa7dda493552b6b913717b0d02099fdb9291.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/0d4b1927ad0f085d2dde798fbad578b612c9fc1e5ca9c6fb28e2b05cab887ee5/enkv-plugin-0d4b1927ad0f085d2dde798fbad578b612c9fc1e5ca9c6fb28e2b05cab887ee5.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-0d4b1927ad0f085d2dde798fbad578b612c9fc1e5ca9c6fb28e2b05cab887ee5.tar.gz"
   },
   {
     "path": "/releases/artifacts/0e3573f73308944e18d317610c1c0c6e9d239c17202470c19506904cec25ecb9/enkv-plugin-0e3573f73308944e18d317610c1c0c6e9d239c17202470c19506904cec25ecb9.tar.gz",
@@ -20,8 +28,16 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-18b2d8a3ab859418e6bf25a7d427de7134396876611ac26b34d3b2c99cb57ecb.tar.gz"
   },
   {
+    "path": "/releases/artifacts/20af9a33e51e0a375e3f934f28c6b585ed64986b7a5986f7e870fcf5152c9ba0/enkv-plugin-20af9a33e51e0a375e3f934f28c6b585ed64986b7a5986f7e870fcf5152c9ba0.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-20af9a33e51e0a375e3f934f28c6b585ed64986b7a5986f7e870fcf5152c9ba0.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/266b09b8ff633fe7aa7694fd33cbfbacb57958439a60420e704b97aac5adcd60/enkv-plugin-266b09b8ff633fe7aa7694fd33cbfbacb57958439a60420e704b97aac5adcd60.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-266b09b8ff633fe7aa7694fd33cbfbacb57958439a60420e704b97aac5adcd60.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/2eba306bc8438e83590cfe3e619c162ac9760dcaf87c7927e9a98be5517cd625/enkv-plugin-2eba306bc8438e83590cfe3e619c162ac9760dcaf87c7927e9a98be5517cd625.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-2eba306bc8438e83590cfe3e619c162ac9760dcaf87c7927e9a98be5517cd625.tar.gz"
   },
   {
     "path": "/releases/artifacts/2ef482c885f5463bee4623e187c54237552796dd0c17b233f385d828f404e080/enkv-plugin-2ef482c885f5463bee4623e187c54237552796dd0c17b233f385d828f404e080.tar.gz",
@@ -36,12 +52,36 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-4c86b93a748720405d032566a36cb47b019d78025a71ba1e48769c1992eb76f3.tar.gz"
   },
   {
+    "path": "/releases/artifacts/51120eab38fb4d17b2a8d00110e46c095508f7ff9eeb0efeeae8e1ffde466cdf/enkv-plugin-51120eab38fb4d17b2a8d00110e46c095508f7ff9eeb0efeeae8e1ffde466cdf.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-51120eab38fb4d17b2a8d00110e46c095508f7ff9eeb0efeeae8e1ffde466cdf.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/553ff3b9a35eeea5172c54c21667d88a4b7ccbf5d34e7bd3385cd2885e0a3238/enkv-plugin-553ff3b9a35eeea5172c54c21667d88a4b7ccbf5d34e7bd3385cd2885e0a3238.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-553ff3b9a35eeea5172c54c21667d88a4b7ccbf5d34e7bd3385cd2885e0a3238.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/56ce73ab4a32b3e63b02797596dc9c3d553bce60225239aa78fbd12dd4161cab/enkv-plugin-56ce73ab4a32b3e63b02797596dc9c3d553bce60225239aa78fbd12dd4161cab.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-56ce73ab4a32b3e63b02797596dc9c3d553bce60225239aa78fbd12dd4161cab.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/5ae2b234931f3fd9bd5408395bd738b4f2e6306a0238b49edd6ea476b64d33c6/enkv-plugin-5ae2b234931f3fd9bd5408395bd738b4f2e6306a0238b49edd6ea476b64d33c6.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-5ae2b234931f3fd9bd5408395bd738b4f2e6306a0238b49edd6ea476b64d33c6.tar.gz"
   },
   {
+    "path": "/releases/artifacts/6244071f5c29260e4cae535953e623fb575a3a33872f28357f4a30a1deea2ee7/enkv-plugin-6244071f5c29260e4cae535953e623fb575a3a33872f28357f4a30a1deea2ee7.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-6244071f5c29260e4cae535953e623fb575a3a33872f28357f4a30a1deea2ee7.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/62b36d600ae5b1edea9c3f00f9d48f42c2dc2f253da2f3b6af652d1fef813c0d/enkv-plugin-62b36d600ae5b1edea9c3f00f9d48f42c2dc2f253da2f3b6af652d1fef813c0d.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-62b36d600ae5b1edea9c3f00f9d48f42c2dc2f253da2f3b6af652d1fef813c0d.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/78c1eea9611182d2ce2ce657be41d37fd659f51d471051f34119a4cf01cdc08b/enkv-plugin-78c1eea9611182d2ce2ce657be41d37fd659f51d471051f34119a4cf01cdc08b.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-78c1eea9611182d2ce2ce657be41d37fd659f51d471051f34119a4cf01cdc08b.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/8a17ed1ba9063c04a01dbfdccd5d8c845c6b79baaf97fdd3add7d1456befa00b/enkv-plugin-8a17ed1ba9063c04a01dbfdccd5d8c845c6b79baaf97fdd3add7d1456befa00b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-8a17ed1ba9063c04a01dbfdccd5d8c845c6b79baaf97fdd3add7d1456befa00b.tar.gz"
   },
   {
     "path": "/releases/artifacts/8ad62c6ccee563a2bdbc2861c19095b23beef522ffc97bb45664815c0c584fb3/enkv-plugin-8ad62c6ccee563a2bdbc2861c19095b23beef522ffc97bb45664815c0c584fb3.tar.gz",
@@ -52,6 +92,18 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-90c8d8d126a1b437d6538146557c5445aae7b5f0e6c4e089b57be2ebc994ec2c.tar.gz"
   },
   {
+    "path": "/releases/artifacts/9d10d109f268b3c99089e912c9df086fac919d3a1e17dd0f7d29cdac709fa70b/enkv-plugin-9d10d109f268b3c99089e912c9df086fac919d3a1e17dd0f7d29cdac709fa70b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-9d10d109f268b3c99089e912c9df086fac919d3a1e17dd0f7d29cdac709fa70b.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/a2a9e3ab60b92246454bafc0fb8b09df72b449f0db9e65200fef96849f2265c9/enkv-plugin-a2a9e3ab60b92246454bafc0fb8b09df72b449f0db9e65200fef96849f2265c9.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-a2a9e3ab60b92246454bafc0fb8b09df72b449f0db9e65200fef96849f2265c9.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/a72291a0f002d63f619536bd9683fd803fc77c574413f3836c8e367f936eff06/enkv-plugin-a72291a0f002d63f619536bd9683fd803fc77c574413f3836c8e367f936eff06.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-a72291a0f002d63f619536bd9683fd803fc77c574413f3836c8e367f936eff06.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/b6abfe448fd14e2c6ce7f52be28a47acea92440005a34d65705b13c7cd672170/enkv-plugin-b6abfe448fd14e2c6ce7f52be28a47acea92440005a34d65705b13c7cd672170.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-b6abfe448fd14e2c6ce7f52be28a47acea92440005a34d65705b13c7cd672170.tar.gz"
   },
@@ -60,8 +112,24 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-bfacae43df4d2cce166019b322486708740af3eb4529ac5b4c0aed8d4d56401c.tar.gz"
   },
   {
+    "path": "/releases/artifacts/cf18dcba8699f59568a079899b0d389b0559d548df2bfb1b3c1c9899c1e0fc00/enkv-plugin-cf18dcba8699f59568a079899b0d389b0559d548df2bfb1b3c1c9899c1e0fc00.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-cf18dcba8699f59568a079899b0d389b0559d548df2bfb1b3c1c9899c1e0fc00.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/d02dd3bee30613f6dc85b7494469f9f685ae5fc5143c033e60f48e4908e70df3/enkv-plugin-d02dd3bee30613f6dc85b7494469f9f685ae5fc5143c033e60f48e4908e70df3.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-d02dd3bee30613f6dc85b7494469f9f685ae5fc5143c033e60f48e4908e70df3.tar.gz"
+  },
+  {
     "path": "/releases/artifacts/e1ef2f94bee7a208bf532400219b72bac1cce221935173143e013f9690eb23bd/enkv-plugin-e1ef2f94bee7a208bf532400219b72bac1cce221935173143e013f9690eb23bd.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-e1ef2f94bee7a208bf532400219b72bac1cce221935173143e013f9690eb23bd.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/f25d922b662a18667c6eaa033bf191618e743452653470c5ba169fe1580e5c5b/enkv-plugin-f25d922b662a18667c6eaa033bf191618e743452653470c5ba169fe1580e5c5b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-f25d922b662a18667c6eaa033bf191618e743452653470c5ba169fe1580e5c5b.tar.gz"
+  },
+  {
+    "path": "/releases/artifacts/f82039bd9014bdf659b8fbec00814e70be7f178e7b9d47092c1e7cb87b4949eb/enkv-plugin-f82039bd9014bdf659b8fbec00814e70be7f178e7b9d47092c1e7cb87b4949eb.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-f82039bd9014bdf659b8fbec00814e70be7f178e7b9d47092c1e7cb87b4949eb.tar.gz"
   },
   {
     "path": "/releases/artifacts/fb4e074f6586f92dcc24d0c5a8eaedf452cde94b5155ea2b0db765d7cedfe2c3/enkv-plugin-fb4e074f6586f92dcc24d0c5a8eaedf452cde94b5155ea2b0db765d7cedfe2c3.tar.gz",
@@ -72,12 +140,24 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-fb6e01f760845f37f2acc651598331108b9c2216b6b0c4d6234377e0ce301a9e.tar.gz"
   },
   {
+    "path": "/releases/artifacts/fcc6ba2c1c29cbc6f84ce68a8d553d60bad406919dc08b2bbf0e82e80901e734/enkv-plugin-fcc6ba2c1c29cbc6f84ce68a8d553d60bad406919dc08b2bbf0e82e80901e734.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-fcc6ba2c1c29cbc6f84ce68a8d553d60bad406919dc08b2bbf0e82e80901e734.tar.gz"
+  },
+  {
     "path": "/releases/plugins/aws-secrets-manager/0.1.0/darwin-arm64/enkv-plugin-0f7cc32dc14c59d0cc1e422410ddfed9367c261a0db6b76eb71653b929ca86cf.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-0f7cc32dc14c59d0cc1e422410ddfed9367c261a0db6b76eb71653b929ca86cf.tar.gz"
   },
   {
     "path": "/releases/plugins/aws-secrets-manager/0.1.0/linux-amd64/enkv-plugin-8ad62c6ccee563a2bdbc2861c19095b23beef522ffc97bb45664815c0c584fb3.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-8ad62c6ccee563a2bdbc2861c19095b23beef522ffc97bb45664815c0c584fb3.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/aws-secrets-manager/0.1.1/darwin-arm64/enkv-plugin-fcc6ba2c1c29cbc6f84ce68a8d553d60bad406919dc08b2bbf0e82e80901e734.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-fcc6ba2c1c29cbc6f84ce68a8d553d60bad406919dc08b2bbf0e82e80901e734.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/aws-secrets-manager/0.1.1/linux-amd64/enkv-plugin-2eba306bc8438e83590cfe3e619c162ac9760dcaf87c7927e9a98be5517cd625.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-2eba306bc8438e83590cfe3e619c162ac9760dcaf87c7927e9a98be5517cd625.tar.gz"
   },
   {
     "path": "/releases/plugins/cloudflare-account-token/0.1.0/darwin-arm64/enkv-plugin-18b2d8a3ab859418e6bf25a7d427de7134396876611ac26b34d3b2c99cb57ecb.tar.gz",
@@ -88,12 +168,28 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-b6abfe448fd14e2c6ce7f52be28a47acea92440005a34d65705b13c7cd672170.tar.gz"
   },
   {
+    "path": "/releases/plugins/cloudflare-account-token/0.1.1/darwin-arm64/enkv-plugin-f82039bd9014bdf659b8fbec00814e70be7f178e7b9d47092c1e7cb87b4949eb.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-f82039bd9014bdf659b8fbec00814e70be7f178e7b9d47092c1e7cb87b4949eb.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/cloudflare-account-token/0.1.1/linux-amd64/enkv-plugin-8a17ed1ba9063c04a01dbfdccd5d8c845c6b79baaf97fdd3add7d1456befa00b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-8a17ed1ba9063c04a01dbfdccd5d8c845c6b79baaf97fdd3add7d1456befa00b.tar.gz"
+  },
+  {
     "path": "/releases/plugins/gcp-secret-manager/0.1.0/darwin-arm64/enkv-plugin-e1ef2f94bee7a208bf532400219b72bac1cce221935173143e013f9690eb23bd.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-e1ef2f94bee7a208bf532400219b72bac1cce221935173143e013f9690eb23bd.tar.gz"
   },
   {
     "path": "/releases/plugins/gcp-secret-manager/0.1.0/linux-amd64/enkv-plugin-fb6e01f760845f37f2acc651598331108b9c2216b6b0c4d6234377e0ce301a9e.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-fb6e01f760845f37f2acc651598331108b9c2216b6b0c4d6234377e0ce301a9e.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/gcp-secret-manager/0.1.1/darwin-arm64/enkv-plugin-20af9a33e51e0a375e3f934f28c6b585ed64986b7a5986f7e870fcf5152c9ba0.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-20af9a33e51e0a375e3f934f28c6b585ed64986b7a5986f7e870fcf5152c9ba0.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/gcp-secret-manager/0.1.1/linux-amd64/enkv-plugin-0844726f0985eb39fae2a30f770bfb9214764bd8a9b851f6ea3839f2886bb942.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-0844726f0985eb39fae2a30f770bfb9214764bd8a9b851f6ea3839f2886bb942.tar.gz"
   },
   {
     "path": "/releases/plugins/generic-json/0.1.0/darwin-arm64/enkv-plugin-266b09b8ff633fe7aa7694fd33cbfbacb57958439a60420e704b97aac5adcd60.tar.gz",
@@ -104,12 +200,28 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-17b1a9696579e70365ab6073256d141e9dc7d3e74207767857747ac3f2404c07.tar.gz"
   },
   {
+    "path": "/releases/plugins/generic-json/0.1.1/darwin-arm64/enkv-plugin-553ff3b9a35eeea5172c54c21667d88a4b7ccbf5d34e7bd3385cd2885e0a3238.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-553ff3b9a35eeea5172c54c21667d88a4b7ccbf5d34e7bd3385cd2885e0a3238.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/generic-json/0.1.1/linux-amd64/enkv-plugin-51120eab38fb4d17b2a8d00110e46c095508f7ff9eeb0efeeae8e1ffde466cdf.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-51120eab38fb4d17b2a8d00110e46c095508f7ff9eeb0efeeae8e1ffde466cdf.tar.gz"
+  },
+  {
     "path": "/releases/plugins/github-actions-environment/0.1.0/darwin-arm64/enkv-plugin-0e3573f73308944e18d317610c1c0c6e9d239c17202470c19506904cec25ecb9.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-0e3573f73308944e18d317610c1c0c6e9d239c17202470c19506904cec25ecb9.tar.gz"
   },
   {
     "path": "/releases/plugins/github-actions-environment/0.1.0/linux-amd64/enkv-plugin-78c1eea9611182d2ce2ce657be41d37fd659f51d471051f34119a4cf01cdc08b.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-78c1eea9611182d2ce2ce657be41d37fd659f51d471051f34119a4cf01cdc08b.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/github-actions-environment/0.1.1/darwin-arm64/enkv-plugin-cf18dcba8699f59568a079899b0d389b0559d548df2bfb1b3c1c9899c1e0fc00.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-cf18dcba8699f59568a079899b0d389b0559d548df2bfb1b3c1c9899c1e0fc00.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/github-actions-environment/0.1.1/linux-amd64/enkv-plugin-f25d922b662a18667c6eaa033bf191618e743452653470c5ba169fe1580e5c5b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-f25d922b662a18667c6eaa033bf191618e743452653470c5ba169fe1580e5c5b.tar.gz"
   },
   {
     "path": "/releases/plugins/github-actions-organization/0.1.0/darwin-arm64/enkv-plugin-0a13bdc7c51a17cba9491a1f0e99fa7dda493552b6b913717b0d02099fdb9291.tar.gz",
@@ -120,12 +232,28 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-90c8d8d126a1b437d6538146557c5445aae7b5f0e6c4e089b57be2ebc994ec2c.tar.gz"
   },
   {
+    "path": "/releases/plugins/github-actions-organization/0.1.1/darwin-arm64/enkv-plugin-d02dd3bee30613f6dc85b7494469f9f685ae5fc5143c033e60f48e4908e70df3.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-d02dd3bee30613f6dc85b7494469f9f685ae5fc5143c033e60f48e4908e70df3.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/github-actions-organization/0.1.1/linux-amd64/enkv-plugin-56ce73ab4a32b3e63b02797596dc9c3d553bce60225239aa78fbd12dd4161cab.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-56ce73ab4a32b3e63b02797596dc9c3d553bce60225239aa78fbd12dd4161cab.tar.gz"
+  },
+  {
     "path": "/releases/plugins/github-actions-repository/0.1.0/darwin-arm64/enkv-plugin-4c86b93a748720405d032566a36cb47b019d78025a71ba1e48769c1992eb76f3.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-4c86b93a748720405d032566a36cb47b019d78025a71ba1e48769c1992eb76f3.tar.gz"
   },
   {
     "path": "/releases/plugins/github-actions-repository/0.1.0/linux-amd64/enkv-plugin-fb4e074f6586f92dcc24d0c5a8eaedf452cde94b5155ea2b0db765d7cedfe2c3.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-fb4e074f6586f92dcc24d0c5a8eaedf452cde94b5155ea2b0db765d7cedfe2c3.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/github-actions-repository/0.1.1/darwin-arm64/enkv-plugin-9d10d109f268b3c99089e912c9df086fac919d3a1e17dd0f7d29cdac709fa70b.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-9d10d109f268b3c99089e912c9df086fac919d3a1e17dd0f7d29cdac709fa70b.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/github-actions-repository/0.1.1/linux-amd64/enkv-plugin-62b36d600ae5b1edea9c3f00f9d48f42c2dc2f253da2f3b6af652d1fef813c0d.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-62b36d600ae5b1edea9c3f00f9d48f42c2dc2f253da2f3b6af652d1fef813c0d.tar.gz"
   },
   {
     "path": "/releases/plugins/local-random-secret/0.1.0/darwin-arm64/enkv-plugin-bfacae43df4d2cce166019b322486708740af3eb4529ac5b4c0aed8d4d56401c.tar.gz",
@@ -136,11 +264,27 @@
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-41c06abb7de4f5b1be19cdd830877da42eeafdd3670c01f9acc0caaf45b822b6.tar.gz"
   },
   {
+    "path": "/releases/plugins/local-random-secret/0.1.1/darwin-arm64/enkv-plugin-a72291a0f002d63f619536bd9683fd803fc77c574413f3836c8e367f936eff06.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-a72291a0f002d63f619536bd9683fd803fc77c574413f3836c8e367f936eff06.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/local-random-secret/0.1.1/linux-amd64/enkv-plugin-6244071f5c29260e4cae535953e623fb575a3a33872f28357f4a30a1deea2ee7.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-6244071f5c29260e4cae535953e623fb575a3a33872f28357f4a30a1deea2ee7.tar.gz"
+  },
+  {
     "path": "/releases/plugins/opentofu-tfvars-json/0.1.0/darwin-arm64/enkv-plugin-5ae2b234931f3fd9bd5408395bd738b4f2e6306a0238b49edd6ea476b64d33c6.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-5ae2b234931f3fd9bd5408395bd738b4f2e6306a0238b49edd6ea476b64d33c6.tar.gz"
   },
   {
     "path": "/releases/plugins/opentofu-tfvars-json/0.1.0/linux-amd64/enkv-plugin-2ef482c885f5463bee4623e187c54237552796dd0c17b233f385d828f404e080.tar.gz",
     "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.0/enkv-plugin-2ef482c885f5463bee4623e187c54237552796dd0c17b233f385d828f404e080.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/opentofu-tfvars-json/0.1.1/darwin-arm64/enkv-plugin-0d4b1927ad0f085d2dde798fbad578b612c9fc1e5ca9c6fb28e2b05cab887ee5.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-0d4b1927ad0f085d2dde798fbad578b612c9fc1e5ca9c6fb28e2b05cab887ee5.tar.gz"
+  },
+  {
+    "path": "/releases/plugins/opentofu-tfvars-json/0.1.1/linux-amd64/enkv-plugin-a2a9e3ab60b92246454bafc0fb8b09df72b449f0db9e65200fef96849f2265c9.tar.gz",
+    "url": "https://github.com/enkv-sh/extensions/releases/download/plugins-v0.1.1/enkv-plugin-a2a9e3ab60b92246454bafc0fb8b09df72b449f0db9e65200fef96849f2265c9.tar.gz"
   }
 ]

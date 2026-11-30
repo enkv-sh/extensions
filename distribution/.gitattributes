@@ -1,1 +1,2 @@
 catalog/** -text
+catalog/**/*.sig binary
